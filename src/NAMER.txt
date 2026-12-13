@@ -1,0 +1,101 @@
+"{NAMES}"→Str0
+ClrHome
+Disp "TYPE IN CAPITALS","EX- PbO2 IS PB, 1","THEN O, 2","Co(NO3)2 IS CO, 1","THEN NO3, 2","ONE ELEMENT- 2ND PART 0"
+Input "FIRST PART:",Str1
+Input "SUBSCRIPT:",A
+Input "SECOND PART:",Str2
+If Str2="0"
+Then
+Str1→Str9
+prgmZSYM
+"UNKNOWN ELEMENT"→Str7
+If Z≥1 and Z≤86
+Then
+sub(Str0,12Z-11,12)→Str8
+prgmZTRIM
+Str8→Str7
+End
+Goto R
+End
+Input "SUBSCRIPT:",B
+Str2→Str9
+While length(Str9)<6
+Str9+" "→Str9
+End
+"{AKEYS}"→Str6
+6→W
+prgmZFIND
+If K=0
+Then
+"UNKNOWN SECOND PART"→Str7
+Goto R
+End
+sub("{ANAMES}",12K-11,12)→Str8
+prgmZTRIM
+Str8→Str4
+sub("{AACIDS}",13K-12,13)→Str8
+prgmZTRIM
+Str8→Str5
+{ACHG}→L₆
+L₆(K)→Q
+If Str1="H"
+Then
+If sub(Str5,1,1)="*"
+Then
+sub(Str5,2,length(Str5)-1)→Str7
+Else
+Str5+" ACID"→Str7
+End
+Goto R
+End
+If Str1="NH4"
+Then
+"AMMONIUM "+Str4→Str7
+Goto R
+End
+Str1→Str9
+prgmZSYM
+If Z<1 or Z>86
+Then
+"UNKNOWN FIRST PART"→Str7
+Goto R
+End
+sub(Str0,12Z-11,12)→Str8
+prgmZTRIM
+Str8→Str3
+If max(Z={1,2,5,6,7,8,9,10,14,15,16,17,18,33,34,35,36,52,53,54,85,86})
+Then
+""→Str7
+If A>1
+Then
+sub("MONO DI   TRI  TETRAPENTAHEXA HEPTAOCTA NONA DECA ",5A-4,5)→Str8
+prgmZTRIM
+Str8→Str7
+End
+Str7+Str3+" "→Str7
+sub("MONO DI   TRI  TETRAPENTAHEXA HEPTAOCTA NONA DECA ",5B-4,5)→Str8
+prgmZTRIM
+If sub(Str4,1,1)="O" and (sub(Str8,length(Str8),1)="A" or sub(Str8,length(Str8),1)="O")
+sub(Str8,1,length(Str8)-1)→Str8
+Str7+Str8+Str4→Str7
+Goto R
+End
+If max(Z={3,11,19,37,55,4,12,20,38,56,13,30,31,47,48})
+Then
+Str3+" "+Str4→Str7
+Goto R
+End
+Q*B/A→C
+If fPart(C) or C<1 or C>7
+Then
+"CHECK THE FORMULA"→Str7
+Goto R
+End
+sub("I   II  III IV  V   VI  VII ",4C-3,4)→Str8
+prgmZTRIM
+Str3+"("+Str8+") "+Str4→Str7
+Lbl R
+ClrHome
+Output(1,1,"NAME:")
+Output(2,1,Str7)
+Output(10,1,"")

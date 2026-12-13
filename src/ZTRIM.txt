@@ -1,0 +1,3 @@
+While length(Str8)>1 and sub(Str8,length(Str8),1)=" "
+sub(Str8,1,length(Str8)-1)→Str8
+End

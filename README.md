@@ -6,7 +6,7 @@ All programs are written in TI-BASIC. Every TI-84 Plus CE can run TI-BASIC witho
 
 ## Install (TI Connect CE)
 
-1. Download the files in the [`build`](build) folder. You need all of them, including `ZSF.8xp` and `ZSYM.8xp`, which other programs use.
+1. Download the files in the [`build`](build) folder. You need all of them, including the helper files that start with Z, which other programs use.
 2. Plug the calculator into your computer and open **TI Connect CE**.
 3. Open **Calculator Explorer**, then drag every `.8xp` file onto the calculator (or use **Actions → Send to Calculators**).
 4. On the calculator, press **PRGM** and you'll see the programs listed.
@@ -38,8 +38,9 @@ The easiest way in is **CHEMCALC**: a menu that opens every other program.
 | **ECONFIG** | Ch 5 electron configuration | **Config from element**: atomic number (or symbol) and ion charge. It shows the full configuration, the noble-gas shortcut, valence electrons, highest energy level, and whether the ion is isoelectronic with a noble gas. O with charge -2 → 1s2 2s2 2p6, isoelectronic with Ne. **Element from config**: core noble gas atomic number (Xe = 54, or 0 for none) and the superscripts as a list, `{2,14,10,1}` → Tl. **Energy level info**: n = 3 → 9 orbitals, 18 electrons max. It doesn't handle the Cr and Cu exceptions. |
 | **BALANCE** | Ch 9 balancing equations | Write your elements in an order on paper first (for example C, H, O). Enter how many elements, reactants and products. For each compound, enter how many atoms of element 1, 2, 3… it has (0 if none). C3H8 + O2 → CO2 + H2O: C3H8 = 3,8,0; O2 = 0,0,2; CO2 = 1,0,2; H2O = 0,2,1 → 1, 5, 3, 4. |
 | **IONIC** | Ch 7 ionic formulas | **By group numbers**: metal group (1, 2 or 13) and nonmetal group (15, 16 or 17). **By ion charges**: for transition metals, for example Co²⁺. It gives the subscripts and how many electrons transfer. Ga + O → Ga2O3, with 6 electrons transferred. |
+| **NAMER** | Ch 8 naming | Turns a formula into its name. Type the formula in two parts, in capitals: the first element or ion and its subscript, then the second element or ion and its subscript. PbO2 is `PB`, 1, then `O`, 2 → LEAD(IV) OXIDE. Co(NO3)2 is `CO`, 1, then `NO3`, 2 → COBALT(II) NITRATE. NH4Cl is `NH4`, 1, then `CL`, 1. HNO2 is `H`, 1, then `NO2`, 1 → NITROUS ACID. For a single element like O2, type `O`, 2, then `0` for the second part. It handles ionic compounds (with Roman numerals for transition metals, Sn and Pb), covalent compounds with prefixes, acids, and common polyatomic ions: NH4, OH, NO3, NO2, CO3, HCO3, SO4, SO3, PO4, CN, ClO to ClO4, C2H3O2, MnO4, CrO4, Cr2O7 and SCN. It covers elements up to radon (86). |
 | **CHEMNOTE** | Every topic | Notes from the review sheet, one menu option per chapter. Press **ENTER** to go to the next page. |
-| ZSF, ZSYM | (helpers) | Don't run these yourself. SIGFIGS, ATOM and ECONFIG need them. |
+| ZSF, ZSYM, ZFIND, ZTRIM | (helpers) | Don't run these yourself. SIGFIGS, ATOM, ECONFIG and NAMER need them. |
 
 ## Rebuilding from source
 
