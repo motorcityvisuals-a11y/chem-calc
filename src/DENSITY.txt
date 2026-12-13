@@ -1,0 +1,19 @@
+ClrHome
+Menu("D=M/V  SOLVE FOR","DENSITY",1,"MASS",2,"VOLUME",3,"QUIT",Q)
+Lbl 1
+Input "MASS (g)=",M
+Input "VOLUME (cm3)=",V
+Disp "D=M/V","DENSITY (g/cm3)=",M/V
+Return
+Lbl 2
+Input "DENSITY=",D
+Input "VOLUME=",V
+Disp "M=D*V","MASS (g)=",D*V
+Return
+Lbl 3
+Input "MASS=",M
+Input "DENSITY=",D
+Disp "V=M/D","VOLUME=",M/D
+Return
+Lbl Q
+ClrHome

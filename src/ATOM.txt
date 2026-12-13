@@ -1,0 +1,33 @@
+"{SYM}"→Str0
+ClrHome
+Menu("ATOM / ION","FROM SYMBOL + CHARGE",A,"FROM P, N, E COUNTS",B,"QUIT",Q)
+Lbl A
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+prgmZSYM
+End
+If Z<1 or Z>118
+Then
+Disp "NOT FOUND"
+Return
+End
+Input "MASS #=",A
+Input "CHARGE (0=NONE)=",C
+ClrHome
+Disp "ELEMENT:   "+sub(Str0,2Z-1,2),"PROTONS:   "+toString(Z),"NEUTRONS:  "+toString(A-Z),"ELECTRONS: "+toString(Z-C),"MASS #:    "+toString(A)
+If C>0
+Disp "CATION- LOST "+toString(C)+" e-"
+If C<0
+Disp "ANION- GAINED "+toString(⁻C)+" e-"
+Return
+Lbl B
+Input "PROTONS=",Z
+Input "NEUTRONS=",N
+Input "ELECTRONS=",E
+ClrHome
+Disp "ELEMENT: "+sub(Str0,2Z-1,2),"ATOMIC #: "+toString(Z),"MASS #: "+toString(Z+N),"CHARGE: "+toString(Z-E)
+Return
+Lbl Q
+ClrHome

@@ -1,0 +1,53 @@
+Lbl M
+Menu("CHEM CALC 1/2","DENSITY D=M/V",1,"UNIT CONVERT",2,"SCI NOTATION",3,"SIG FIGS",4,"ACCURACY/PRECISION",5,"ATOM / ION",6,"NUCLEAR DECAY",7,"NEXT PAGE",N,"QUIT",Q)
+Lbl N
+Menu("CHEM CALC 2/2","LIGHT E=hv c=λv",8,"ELECTRON CONFIG",9,"BALANCE EQUATION",BE,"IONIC FORMULA",IO,"NOTES",NO,"BACK",M,"QUIT",Q)
+Lbl 1
+prgmDENSITY
+Pause 
+Goto M
+Lbl 2
+prgmUNITCONV
+Pause 
+Goto M
+Lbl 3
+prgmSCINOT
+Pause 
+Goto M
+Lbl 4
+prgmSIGFIGS
+Pause 
+Goto M
+Lbl 5
+prgmACCPREC
+Pause 
+Goto M
+Lbl 6
+prgmATOM
+Pause 
+Goto M
+Lbl 7
+prgmNUCLEAR
+Pause 
+Goto M
+Lbl 8
+prgmWAVE
+Pause 
+Goto N
+Lbl 9
+prgmECONFIG
+Pause 
+Goto N
+Lbl BE
+prgmBALANCE
+Pause 
+Goto N
+Lbl IO
+prgmIONIC
+Pause 
+Goto N
+Lbl NO
+prgmCHEMNOTE
+Goto N
+Lbl Q
+ClrHome

@@ -1,0 +1,69 @@
+"{SYM}"→Str0
+ClrHome
+Menu("NUCLEAR DECAY","FIND PRODUCT",A,"FIND PARENT",B,"IDENTIFY DECAY TYPE",C,"QUIT",Q)
+Lbl A
+Input "PARENT MASS #=",A
+Input "PARENT ATOMIC #=",Z
+Menu("PARTICLE GIVEN OFF","ALPHA  4/2 He",A1,"BETA  0/-1 e",A2,"POSITRON  0/+1 e",A3,"GAMMA  0/0",A4)
+Lbl A1
+A-4→B
+Z-2→Y
+Goto AD
+Lbl A2
+A→B
+Z+1→Y
+Goto AD
+Lbl A3
+A→B
+Z-1→Y
+Goto AD
+Lbl A4
+A→B
+Z→Y
+Lbl AD
+ClrHome
+Disp "PRODUCT:","MASS #:   "+toString(B),"ATOMIC #: "+toString(Y),"ELEMENT:  "+sub(Str0,2Y-1,2)
+Return
+Lbl B
+Input "PRODUCT MASS #=",B
+Input "PRODUCT ATOMIC #=",Y
+Menu("PARTICLE GIVEN OFF","ALPHA  4/2 He",B1,"BETA  0/-1 e",B2,"POSITRON  0/+1 e",B3,"GAMMA  0/0",B4)
+Lbl B1
+B+4→A
+Y+2→Z
+Goto BD
+Lbl B2
+B→A
+Y-1→Z
+Goto BD
+Lbl B3
+B→A
+Y+1→Z
+Goto BD
+Lbl B4
+B→A
+Y→Z
+Lbl BD
+ClrHome
+Disp "PARENT:","MASS #:   "+toString(A),"ATOMIC #: "+toString(Z),"ELEMENT:  "+sub(Str0,2Z-1,2)
+Return
+Lbl C
+Input "PARENT MASS #=",A
+Input "PARENT ATOMIC #=",Z
+Input "PRODUCT MASS #=",B
+Input "PRODUCT ATOMIC #=",Y
+ClrHome
+Disp "MISSING PARTICLE:","MASS "+toString(A-B)+", CHARGE "+toString(Z-Y)
+A-B→M
+Z-Y→N
+If M=4 and N=2
+Disp "ALPHA DECAY (4/2 He)"
+If M=0 and N=⁻1
+Disp "BETA DECAY (0/-1 e)"
+If M=0 and N=1
+Disp "POSITRON (0/+1 e)"
+If M=0 and N=0
+Disp "GAMMA (0/0)"
+Return
+Lbl Q
+ClrHome

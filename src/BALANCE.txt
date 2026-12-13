@@ -1,0 +1,61 @@
+ClrHome
+Disp "LIST YOUR ELEMENTS IN","ORDER, EX- C,H,O","THEN ENTER ATOM COUNTS","FOR EACH COMPOUND"
+Input "# OF ELEMENTS=",R
+Input "# OF REACTANTS=",A
+Input "# OF PRODUCTS=",B
+A+B→C
+{max(R,C-1),C}→dim([A])
+Fill(0,[A])
+For(J,1,C)
+ClrHome
+If J≤A
+Then
+Disp "REACTANT "+toString(J)
+Else
+Disp "PRODUCT "+toString(J-A)
+End
+For(I,1,R)
+"ELEMENT "+toString(I)+" ATOMS="→Str1
+Input Str1,X
+If J>A
+⁻X→X
+X→[A](I,J)
+End
+End
+rref([A])→[B]
+1→F
+For(I,1,C-1)
+If [B](I,I)≠1
+0→F
+End
+If R≥C
+Then
+If [B](C,C)≠0
+0→F
+End
+If not(F)
+Then
+ClrHome
+Disp "CANNOT BALANCE","CHECK YOUR COUNTS"
+Return
+End
+C→dim(L₁)
+1→L₁(C)
+For(I,1,C-1)
+⁻[B](I,C)→L₁(I)
+End
+1→K
+While max(abs(fPart(round(K*L₁,6))))≠0 and K<1000
+K+1→K
+End
+round(K*L₁,0)→L₁
+ClrHome
+Disp "COEFFICIENTS:"
+For(I,1,C)
+If I≤A
+Then
+Disp "REACTANT "+toString(I)+": "+toString(L₁(I))
+Else
+Disp "PRODUCT "+toString(I-A)+": "+toString(L₁(I))
+End
+End

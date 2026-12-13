@@ -1,0 +1,17 @@
+"{SYMU}"→Str6
+If length(Str9)=1
+Str9+" "→Str9
+0→Z
+1→P
+While Z=0 and P≠0
+inString(Str6,Str9,P)→P
+If P
+Then
+If fPart(P/2)
+Then
+(P+1)/2→Z
+Else
+P+1→P
+End
+End
+End

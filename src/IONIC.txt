@@ -1,0 +1,24 @@
+ClrHome
+Menu("IONIC FORMULA","BY GROUP NUMBERS",A,"BY ION CHARGES",B,"QUIT",Q)
+Lbl A
+Input "METAL GROUP (1,2,13)=",G
+Input "NONMETAL GRP (15-17)=",H
+G→P
+If G≥13
+G-10→P
+18-H→N
+Goto C
+Lbl B
+Input "CATION CHARGE=",P
+Input "ANION CHARGE=",N
+abs(P)→P
+abs(N)→N
+Lbl C
+gcd(P,N)→D
+N/D→X
+P/D→Y
+ClrHome
+Disp "CATION CHARGE: +"+toString(P),"ANION CHARGE:  -"+toString(N),"","METAL SUBSCRIPT:    "+toString(X),"NONMETAL SUBSCRIPT: "+toString(Y),"e- TRANSFERRED: "+toString(P*X),"","EX- Ga 3+ AND O 2-","GIVES Ga2O3"
+Return
+Lbl Q
+ClrHome

@@ -1,0 +1,81 @@
+"{SYM}"→Str0
+ClrHome
+Menu("ELECTRON CONFIG","CONFIG FROM ELEMENT",A,"ELEMENT FROM CONFIG",B,"ENERGY LEVEL n INFO",C,"QUIT",Q)
+Lbl A
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+prgmZSYM
+End
+If Z<1 or Z>118
+Then
+Disp "NOT FOUND"
+Return
+End
+Input "ION CHARGE (0=NONE)=",C
+Z-C→T
+{1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
+{0,0,1,0,1,0,2,1,0,2,1,0,3,2,1,0,3,2,1}→L₂
+19→dim(L₃)
+Fill(0,L₃)
+""→Str1
+T→R
+0→H
+For(I,1,19)
+If R>0
+Then
+min(R,4L₂(I)+2)→X
+R-X→R
+X→L₃(I)
+Str1+sub("1234567",L₁(I),1)+sub("spdf",L₂(I)+1,1)+toString(X)+" "→Str1
+max(H,L₁(I))→H
+End
+End
+sum(L₃*(L₁=H)*(L₂≤1))→V
+{2,10,18,36,54,86}→L₄
+{1,3,5,8,11,15}→L₅
+0→J
+For(I,1,6)
+If L₄(I)<T
+I→J
+End
+ClrHome
+Output(1,1,sub(Str0,2Z-1,2)+" ("+toString(T)+" ELECTRONS)")
+Output(2,1,Str1)
+If J>0
+Then
+"["+sub(Str0,2L₄(J)-1,2)+"] "→Str2
+For(I,L₅(J)+1,19)
+If L₃(I)>0
+Str2+sub("1234567",L₁(I),1)+sub("spdf",L₂(I)+1,1)+toString(L₃(I))+" "→Str2
+End
+Output(7,1,Str2)
+End
+Output(10,1,"")
+Pause 
+ClrHome
+Disp "VALENCE e-: "+toString(V),"HIGHEST LEVEL n: "+toString(H)
+For(I,1,6)
+If L₄(I)=T
+Disp "ISOELECTRONIC WITH "+sub(Str0,2T-1,2)
+End
+Disp "","FILL ORDER (AUFBAU)- 1s","2s 2p 3s 3p 4s 3d 4p 5s","4d 5p 6s 4f 5d 6p","NOTE- Cr,Cu ARE EXCEPTIONS"
+Return
+Lbl B
+ClrHome
+Disp "NOBLE GAS CORE ATOMIC #","He=2 Ne=10 Ar=18 Kr=36","Xe=54 Rn=86  NONE=0"
+Input "CORE=",N
+Disp "TYPE SUPERSCRIPTS AS","LIST, EX- {2,2,6,2,4}"
+Input "LIST:",L₁
+N+sum(L₁)→Z
+ClrHome
+Disp "ELECTRONS: "+toString(Z),"ELEMENT:   "+sub(Str0,2Z-1,2),"(IF NEUTRAL ATOM)"
+Return
+Lbl C
+Input "ENERGY LEVEL n=",N
+ClrHome
+Disp "LEVEL n="+toString(N),"SUBLEVELS: "+toString(N),"ORBITALS: n²="+toString(N²),"MAX e-: 2n²="+toString(2N²),"","s=1 ORB 2e  p=3 ORB 6e","d=5 ORB 10e f=7 ORB 14e","1 ORBITAL HOLDS 2e-"
+Return
+Lbl Q
+ClrHome

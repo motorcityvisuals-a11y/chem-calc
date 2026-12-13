@@ -1,0 +1,63 @@
+ClrHome
+Menu("SIG FIGS","COUNT SIG FIGS",A,"ROUND TO N SIG FIGS",B,"MULTIPLY / DIVIDE",C,"ADD / SUBTRACT",D,"QUIT",Q)
+Lbl A
+Input "NUMBER:",Str9
+prgmZSF
+Disp "SIG FIGS:",S
+Return
+Lbl B
+Input "NUMBER=",X
+Input "SIG FIGS=",N
+If X=0
+Then
+Disp 0
+Return
+End
+int(log(abs(X)))→E
+Disp "ROUNDED:",round(X/10^(E-N+1),0)*10^(E-N+1)
+Return
+Lbl C
+Disp "X / RULE- KEEP FEWEST","SIG FIGS"
+Input "FIRST:",Str9
+prgmZSF
+S→A
+expr(Str9)→X
+Input "SECOND:",Str9
+prgmZSF
+min(A,S)→N
+expr(Str9)→Z
+Menu("OPERATION","MULTIPLY",C1,"DIVIDE",C2)
+Lbl C1
+X*Z→R
+Goto C3
+Lbl C2
+X/Z→R
+Lbl C3
+ClrHome
+Disp "CALCULATOR SAYS:",R
+int(log(abs(R)))→E
+Disp "KEEP "+toString(N)+" SIG FIGS","ANSWER:",round(R/10^(E-N+1),0)*10^(E-N+1)
+Return
+Lbl D
+Disp "+- RULE- KEEP FEWEST","DECIMAL PLACES"
+Input "FIRST:",Str9
+prgmZSF
+D→A
+expr(Str9)→X
+Input "SECOND:",Str9
+prgmZSF
+min(A,D)→N
+expr(Str9)→Z
+Menu("OPERATION","ADD",D1,"SUBTRACT",D2)
+Lbl D1
+X+Z→R
+Goto D3
+Lbl D2
+X-Z→R
+Lbl D3
+ClrHome
+Disp "CALCULATOR SAYS:",R
+Disp "KEEP "+toString(N)+" DECIMAL PLACES","ANSWER:",round(R,N)
+Return
+Lbl Q
+ClrHome

@@ -1,0 +1,20 @@
+ClrHome
+Disp "TYPE VALUES AS A LIST","EX- {2.3,2.34,2.33}"
+Input "MEASURED:",L₁
+Input "ACTUAL VALUE:",A
+mean(L₁)→M
+abs(M-A)/abs(A)*100→E
+(max(L₁)-min(L₁))/abs(M)*100→R
+ClrHome
+Disp "AVERAGE:",M,"% ERROR (ACCURACY):",round(E,2),"% SPREAD (PRECISION):",round(R,2)
+Pause 
+ClrHome
+If E≤5 and R≤5
+Disp "ACCURATE AND PRECISE"
+If E≤5 and R>5
+Disp "ACCURATE ONLY"
+If E>5 and R≤5
+Disp "PRECISE ONLY"
+If E>5 and R>5
+Disp "NEITHER"
+Disp "","ACCURATE= AVERAGE CLOSE","TO ACTUAL (UNDER 5%)","PRECISE= VALUES CLOSE","TO EACH OTHER (UNDER 5%)"

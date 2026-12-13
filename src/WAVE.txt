@@ -1,0 +1,26 @@
+ClrHome
+Disp "h=6.626ᴇ⁻34 J*s","c=3.00ᴇ8 m/s"
+Pause 
+Menu("LIGHT AND ENERGY","E=hv  FIND ENERGY",A,"E=hv  FIND FREQ",B,"c=λv  FIND λ",C,"c=λv  FIND FREQ",D,"E=hc/λ ENERGY FROM λ",E,"QUIT",Q)
+Lbl A
+Input "FREQUENCY (Hz)=",F
+Disp "E=hv","ENERGY (J)=",6.626ᴇ⁻34*F
+Return
+Lbl B
+Input "ENERGY (J)=",E
+Disp "v=E/h","FREQUENCY (Hz)=",E/6.626ᴇ⁻34
+Return
+Lbl C
+Input "FREQUENCY (Hz)=",F
+Disp "λ=c/v","WAVELENGTH (m)=",3ᴇ8/F
+Return
+Lbl D
+Input "WAVELENGTH (m)=",W
+Disp "v=c/λ","FREQUENCY (Hz)=",3ᴇ8/W
+Return
+Lbl E
+Input "WAVELENGTH (m)=",W
+Disp "E=hc/λ","ENERGY (J)=",6.626ᴇ⁻34*3ᴇ8/W
+Return
+Lbl Q
+ClrHome

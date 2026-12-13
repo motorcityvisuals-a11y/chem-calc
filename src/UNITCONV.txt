@@ -1,0 +1,88 @@
+ClrHome
+Menu("UNIT CONVERT","METRIC PREFIX",A,"FACTOR-LABEL CHAIN",B,"QUIT",Q)
+Lbl A
+Menu("FROM PREFIX","k KILO",K1,"h HECTO",K2,"da DEKA",K3,"BASE (m,g,L)",K4,"d DECI",K5,"c CENTI",K6,"m MILLI",K7,"u MICRO",K8,"n NANO",K9)
+Lbl K1
+3→F
+Goto T
+Lbl K2
+2→F
+Goto T
+Lbl K3
+1→F
+Goto T
+Lbl K4
+0→F
+Goto T
+Lbl K5
+⁻1→F
+Goto T
+Lbl K6
+⁻2→F
+Goto T
+Lbl K7
+⁻3→F
+Goto T
+Lbl K8
+⁻6→F
+Goto T
+Lbl K9
+⁻9→F
+Lbl T
+Menu("TO PREFIX","k KILO",J1,"h HECTO",J2,"da DEKA",J3,"BASE (m,g,L)",J4,"d DECI",J5,"c CENTI",J6,"m MILLI",J7,"u MICRO",J8,"n NANO",J9)
+Lbl J1
+3→G
+Goto C
+Lbl J2
+2→G
+Goto C
+Lbl J3
+1→G
+Goto C
+Lbl J4
+0→G
+Goto C
+Lbl J5
+⁻1→G
+Goto C
+Lbl J6
+⁻2→G
+Goto C
+Lbl J7
+⁻3→G
+Goto C
+Lbl J8
+⁻6→G
+Goto C
+Lbl J9
+⁻9→G
+Lbl C
+ClrHome
+Input "VALUE=",X
+If F≥G
+Then
+Disp "MOVE DECIMAL RIGHT",F-G
+Else
+Disp "MOVE DECIMAL LEFT",G-F
+End
+Disp "ANSWER=",X*10^(F-G)
+Return
+Lbl B
+ClrHome
+Disp "MULTIPLY BY FACTORS","TOP/BOTTOM, TOP=0 = DONE","MI/H TO FT/MIN- 5280/1","THEN 1/60"
+Input "START VALUE=",X
+X→Y
+1→T
+While T≠0
+Input "TOP=",T
+If T≠0
+Then
+Input "BOTTOM=",U
+Y*T/U→Y
+Disp "SO FAR:",Y
+End
+End
+Disp "ANSWER=",Y
+Return
+Lbl Q
+ClrHome

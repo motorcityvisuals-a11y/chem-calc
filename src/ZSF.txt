@@ -1,0 +1,25 @@
+Str9→Str8
+If sub(Str8,1,1)="⁻" or sub(Str8,1,1)="-"
+sub(Str8,2,length(Str8)-1)→Str8
+inString(Str8,"ᴇ")→P
+If P
+sub(Str8,1,P-1)→Str8
+inString(Str8,".")→P
+0→D
+If P
+length(Str8)-P→D
+""→Str7
+For(I,1,length(Str8))
+If sub(Str8,I,1)≠"."
+Str7+sub(Str8,I,1)→Str7
+End
+While length(Str7)>1 and sub(Str7,1,1)="0"
+sub(Str7,2,length(Str7)-1)→Str7
+End
+If not(P)
+Then
+While length(Str7)>1 and sub(Str7,length(Str7),1)="0"
+sub(Str7,1,length(Str7)-1)→Str7
+End
+End
+length(Str7)→S

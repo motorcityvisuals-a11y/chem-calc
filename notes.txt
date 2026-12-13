@@ -1,0 +1,166 @@
+## CH1 SCIENCE BASICS
+INDEPENDENT VAR- what you change on purpose.
+DEPENDENT VAR- what you measure in response.
+CONTROL- group that gets no treatment.
+CONSTANTS- things kept the same.
+HYPOTHESIS- educated guess / prediction.
+---
+AREAS OF CHEMISTRY
+ORGANIC- compounds with carbon.
+BIOCHEM- chemistry of living things.
+ANALYTICAL- makeup/composition of substances.
+INORGANIC- compounds without carbon.
+PHYSICAL- physics applied to matter at molecular level.
+THEORETICAL- math and computers to explain and predict chemistry.
+---
+QUALITATIVE- descriptive, no numbers (5 senses). Ex- color.
+QUANTITATIVE- uses numbers. Ex- volume, temperature.
+MEASURING- estimate ONE digit past the marks. Ex- 2.35 cm.
+Read a graduated cylinder at the BOTTOM of the meniscus, at eye level.
+---
+ACCURATE- close to the ACTUAL value.
+PRECISE- values close to EACH OTHER.
+Ex- actual 11.43, got 16.3,16.35,16.30 = PRECISE only.
+Use prgmACCPREC.
+## CH2 MEASUREMENT
+DENSITY D=M/V (prgmDENSITY)
+M=D*V   V=M/D
+Ex- 2.70 g/cm3 x 5.37 cm3 = 14.5 g
+Ex- 89.6 g / 10.0 cm3 = 8.96 g/cm3
+---
+CONVERSIONS (prgmUNITCONV)
+Put the unit you want on TOP and the unit to cancel on BOTTOM.
+km-m 1000, m-cm 100
+345.48 km = 3.4548x10^7 cm
+56 mi/hr x 5280/1 x 1/60 = 4,900 ft/min
+---
+SCI NOTATION (prgmSCINOT)
+Coefficient from 1 up to 9.99
+Big number = + exponent. Small number = - exponent.
+34,560,000,000 = 3.456x10^10
+0.000002455 = 2.455x10^-6
+---
+SIG FIG RULES (prgmSIGFIGS)
+Nonzero digits always count.
+Zeros BETWEEN digits count (1001 = 4).
+LEADING zeros never count (0.07130 = 4).
+TRAILING zeros count only with a decimal point (69,000,000 = 2, 19.30 = 4).
+---
+SIG FIG MATH
+MULTIPLY/DIVIDE- keep fewest SIG FIGS. 8.73x2.6=23
+ADD/SUBTRACT- keep fewest DECIMAL PLACES. 27.1+32.786=59.9
+---
+GRAPH TYPES
+PIE- parts of a whole (percents).
+BAR- compare separate groups or counts.
+LINE- change / trend between 2 variables.
+X-axis = independent. Y-axis = dependent.
+## CH4 ATOMS
+PROTON p+ nucleus, 1 amu, +1 charge
+NEUTRON n0 nucleus, 1 amu, 0 charge
+ELECTRON e- outside nucleus, 1/1840 amu, -1 charge
+---
+CATION- LOST electrons, + charge.
+ANION- GAINED electrons, - charge.
+ATOMIC NO.- number of protons.
+MASS NO.- protons + neutrons.
+NEUTRONS = mass no. - atomic no.
+ELECTRONS = protons - charge.
+ISOTOPE- same protons, different neutrons (different mass).
+Use prgmATOM.
+---
+NUCLEAR DECAY (prgmNUCLEAR)
+ALPHA = He, mass 4, atomic 2. Mass -4, atomic -2.
+BETA = e, mass 0, charge -1. Atomic no. goes UP 1.
+GAMMA = no mass, no charge.
+Top numbers and bottom numbers must add up on both sides.
+---
+Ex- 99/43 Tc to 99/44 Ru + beta
+Ex- 238/92 U to 234/90 Th + alpha
+Ex- 14/6 C to 14/7 N + beta
+## CH5 ELECTRONS
+MAX ELECTRONS- 1 orbital 2, s 2, p 6, d 10, f 14.
+Energy level n holds 2n^2 e- (n=3 holds 18).
+Orbitals in level n = n^2 (n=4 has 16, n=3 has 9, n=2 has 4, n=1 has 1).
+---
+LIGHT (prgmWAVE)
+c = 3.00x10^8 m/s
+c = wavelength x frequency
+E = h x frequency, h = 6.626x10^-34 J*s
+Higher frequency = MORE energy = SHORTER wavelength.
+---
+CONFIG ORDER (AUFBAU)
+1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p 7s 5f 6d 7p
+To identify an element- add all superscripts = atomic no. (prgmECONFIG)
+Ex- (Xe)6s2 4f14 5d10 6p1 = Tl
+---
+ORBITAL RULES
+AUFBAU- fill lowest energy first.
+PAULI- 2 e- in one orbital have opposite spins (up and down).
+HUND- one e- in each orbital before pairing.
+---
+IONS- O2- = 1s2 2s2 2p6 (gained 2, like Ne).
+Mg2+ = 1s2 2s2 2p6 (lost 2, like Ne).
+VALENCE e- = s and p electrons in the highest level. Se = 6, Cl = 7.
+NOBLE GASES- group 18, full octet s2 p6, unreactive.
+## CH6 PERIODIC TABLE
+METALS- left of staircase. NONMETALS- right. METALLOIDS- on the staircase (Si, B, Ge, As).
+Group 7 period 4 = Mn.
+Period 3- alkali Na (grp 1), alkaline earth Mg (grp 2), halogen Cl (grp 17), noble Ar (grp 18).
+---
+ATOMIC RADIUS- grows DOWN a group and to the LEFT across a period.
+ELECTRONEGATIVITY- pull on bonded electrons. Grows UP and to the RIGHT. Ex- Sn < As < S < F.
+IONIZATION ENERGY- energy to remove an e-. Grows UP and to the RIGHT. Ex- Mg < Al < Si < P.
+---
+Same group = same valence e- = same properties.
+ANION is BIGGER than its atom.
+CATION is SMALLER than its atom.
+Largest of N, O, P, S is P.
+## CH7 BONDING
+METALS- conduct, shiny, hard, malleable, ductile.
+NONMETALS- poor conductors, dull, often gases.
+IONIC- metal + nonmetal, electrons TRANSFERRED.
+COVALENT- nonmetal + nonmetal, electrons SHARED.
+---
+ION CHARGES- grp 1 +1, grp 2 +2, grp 13 +3, grp 15 -3, grp 16 -2, grp 17 -1.
+Formula- swap charges into subscripts, then reduce (prgmIONIC).
+Ga + O = Ga2O3. K + Cl = KCl.
+MgCl2 transfers 2 e-. Ca loses 2 e-.
+---
+OCTET RULE- atoms gain, lose or share to get 8 valence e-.
+RESONANCE- more than one valid Lewis structure.
+VSEPR- electron pairs spread as far apart as possible.
+---
+SHAPES
+SI2- bent, polar.
+N2- linear, nonpolar (triple bond).
+CH4- tetrahedral, nonpolar.
+Lone pairs on the center atom usually make it bent and polar.
+## CH8 NAMING
+COVALENT- use prefixes. mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octa 8.
+Ex- nitrogen trisulfide NS3, trisulfur heptoxide S3O7.
+IONIC- metal name + nonmetal ending in -ide. Ex- sodium sulfide Na2S.
+---
+ROMAN NUMERAL = charge of the metal.
+Lead(IV) oxide PbO2. Cobalt(II) bromide CoBr2.
+Cobalt(II) nitrate Co(NO3)2. Mercury(I) sulfide Hg2S.
+Polyatomic- NH4 ammonium +1, NO3 nitrate -1, CO3 carbonate -2, PO4 phosphate -3, OH hydroxide -1.
+---
+ACIDS
+hydro- plus -ic acid = no oxygen. HBr hydrobromic, HCN hydrocyanic.
+-ate becomes -ic acid. -ite becomes -ous acid. HNO2 nitrous.
+Others- O2 oxygen, NH4Cl ammonium chloride, CaCO3 calcium carbonate.
+## CH9 REACTIONS
+REACTANTS go to PRODUCTS.
+(s) solid, (l) liquid, (g) gas, (aq) dissolved in water.
+COEFFICIENT- big number in front (change these to balance).
+SUBSCRIPT- small number (NEVER change).
+---
+CONSERVATION OF MASS- same atoms on both sides.
+DIATOMIC- H2 N2 F2 O2 I2 Cl2 Br2.
+Balance with prgmBALANCE.
+---
+4Al + 3O2 = 2Al2O3
+C3H8 + 5O2 = 3CO2 + 4H2O
+2KClO3 = 2KCl + 3O2
+3NH4OH + H3PO4 = (NH4)3PO4 + 3H2O

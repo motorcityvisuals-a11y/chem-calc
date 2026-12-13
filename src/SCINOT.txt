@@ -1,0 +1,70 @@
+ClrHome
+Menu("SCI NOTATION","STANDARD TO SCI",A,"SCI TO STANDARD",B,"QUIT",Q)
+Lbl A
+Input "NUMBER=",X
+If X=0
+Then
+Disp "0"
+Return
+End
+int(log(abs(X)))→E
+round(X/10^E,9)→M
+If abs(M)≥10
+Then
+M/10→M
+E+1→E
+End
+Disp "SCIENTIFIC=",toString(M)+" x10^"+toString(E)
+Return
+Lbl B
+Input "COEFFICIENT=",M
+Input "EXPONENT=",E
+If M=0
+Then
+Disp "0"
+Return
+End
+M*10^E→X
+int(log(abs(X)))→E
+round(abs(X)/10^E,9)→M
+If M≥10
+Then
+M/10→M
+E+1→E
+End
+""→Str3
+If X<0
+"⁻"→Str3
+toString(M)→Str1
+""→Str2
+For(I,1,length(Str1))
+If sub(Str1,I,1)≠"."
+Str2+sub(Str1,I,1)→Str2
+End
+length(Str2)→L
+1+E→P
+If P≤0
+Then
+"0."→Str4
+For(I,1,⁻P)
+Str4+"0"→Str4
+End
+Str4+Str2→Str4
+Else
+If L≤P
+Then
+Str2→Str4
+For(I,1,P-L)
+Str4+"0"→Str4
+End
+Else
+sub(Str2,1,P)+"."+sub(Str2,P+1,L-P)→Str4
+End
+End
+ClrHome
+Output(1,1,"STANDARD=")
+Output(2,1,Str3+Str4)
+Output(10,1,"")
+Return
+Lbl Q
+ClrHome
