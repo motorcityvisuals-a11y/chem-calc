@@ -1,7 +1,7 @@
 ClrHome
-Menu("UNIT CONVERT","METRIC PREFIX",A,"FACTOR-LABEL CHAIN",B,"QUIT",Q)
+Menu("UNIT CONVERT","METRIC PREFIX",A,"FACTOR-LABEL CHAIN",B,"SQUARE/CUBIC PREFIX",S,"TEMPERATURE",T2,"QUIT",Q)
 Lbl A
-Menu("FROM PREFIX","k KILO",K1,"h HECTO",K2,"da DEKA",K3,"BASE (m,g,L)",K4,"d DECI",K5,"c CENTI",K6,"m MILLI",K7,"u MICRO",K8,"n NANO",K9)
+Menu("FROM PREFIX","k KILO",K1,"h HECTO",K2,"da DEKA",K3,"BASE (m,g,L,s)",K4,"d DECI",K5,"c CENTI",K6,"m MILLI",K7,"u MICRO",K8,"OTHER PREFIX",K9)
 Lbl K1
 3→F
 Goto T
@@ -27,9 +27,10 @@ Lbl K8
 ⁻6→F
 Goto T
 Lbl K9
-⁻9→F
+Disp "T=12 G=9 M=6","n=-9 p=-12"
+Input "PREFIX POWER=",F
 Lbl T
-Menu("TO PREFIX","k KILO",J1,"h HECTO",J2,"da DEKA",J3,"BASE (m,g,L)",J4,"d DECI",J5,"c CENTI",J6,"m MILLI",J7,"u MICRO",J8,"n NANO",J9)
+Menu("TO PREFIX","k KILO",J1,"h HECTO",J2,"da DEKA",J3,"BASE (m,g,L,s)",J4,"d DECI",J5,"c CENTI",J6,"m MILLI",J7,"u MICRO",J8,"OTHER PREFIX",J9)
 Lbl J1
 3→G
 Goto C
@@ -55,7 +56,8 @@ Lbl J8
 ⁻6→G
 Goto C
 Lbl J9
-⁻9→G
+Disp "T=12 G=9 M=6","n=-9 p=-12"
+Input "PREFIX POWER=",G
 Lbl C
 ClrHome
 Input "VALUE=",X
@@ -83,6 +85,63 @@ Disp "SO FAR:",Y
 End
 End
 Disp "ANSWER=",Y
+Return
+Lbl S
+ClrHome
+Disp "FOR cm2 OR cm3 ETC.","PICK PREFIXES NEXT"
+Input "POWER (2 OR 3)=",N
+Menu("FROM PREFIX","k",S1,"BASE",S2,"d",S3,"c",S4,"m",S5)
+Lbl S1
+3→F
+Goto S6
+Lbl S2
+0→F
+Goto S6
+Lbl S3
+⁻1→F
+Goto S6
+Lbl S4
+⁻2→F
+Goto S6
+Lbl S5
+⁻3→F
+Lbl S6
+Menu("TO PREFIX","k",S7,"BASE",S8,"d",S9,"c",SA,"m",SB)
+Lbl S7
+3→G
+Goto SC
+Lbl S8
+0→G
+Goto SC
+Lbl S9
+⁻1→G
+Goto SC
+Lbl SA
+⁻2→G
+Goto SC
+Lbl SB
+⁻3→G
+Lbl SC
+Input "VALUE=",X
+Disp "1 cm3 = 1 mL","ANSWER=",X*10^(N(F-G))
+Return
+Lbl T2
+Menu("TEMPERATURE","C TO K",T3,"K TO C",T4,"C TO F",T5,"F TO C",T6)
+Lbl T3
+Input "C=",X
+Disp "K=C+273",X+273
+Return
+Lbl T4
+Input "K=",X
+Disp "C=K-273",X-273
+Return
+Lbl T5
+Input "C=",X
+Disp "F=1.8C+32",1.8X+32
+Return
+Lbl T6
+Input "F=",X
+Disp "C=(F-32)/1.8",(X-32)/1.8
 Return
 Lbl Q
 ClrHome

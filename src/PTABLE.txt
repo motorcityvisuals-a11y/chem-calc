@@ -1,0 +1,159 @@
+"{SYM}"→Str0
+{GROUPS}→L₁
+ClrHome
+Menu("PERIODIC TABLE","ELEMENT INFO",A,"FIND BY GROUP/PERIOD",B,"ORDER BY A TREND",C,"QUIT",Q)
+Lbl A
+Input "SYMBOL (CAPS):",Str9
+prgmZSYM
+If Z=0
+Then
+Disp "NOT FOUND"
+Return
+End
+L₁(Z)→G
+1+sum(Z>{2,10,18,36,54,86})→R
+"METAL"→Str3
+If max(Z={1,2,6,7,8,9,10,15,16,17,18,34,35,36,53,54,86,117,118})
+"NONMETAL"→Str3
+If max(Z={5,14,32,33,51,52,84,85})
+"METALLOID"→Str3
+"TRANSITION METAL"→Str4
+If G=0 and Z<80
+"LANTHANIDE"→Str4
+If G=0 and Z>80
+"ACTINIDE"→Str4
+If G=1
+"ALKALI METAL"→Str4
+If G=2
+"ALKALINE EARTH METAL"→Str4
+If G=13
+"BORON GROUP"→Str4
+If G=14
+"CARBON GROUP"→Str4
+If G=15
+"NITROGEN GROUP"→Str4
+If G=16
+"OXYGEN GROUP"→Str4
+If G=17
+"HALOGEN"→Str4
+If G=18
+"NOBLE GAS"→Str4
+If Z=1
+"HYDROGEN (OWN GROUP)"→Str4
+"VARIES"→Str1
+"VARIES"→Str2
+If G≤2 and G>0
+Then
+toString(G)→Str1
+"+"+toString(G)→Str2
+End
+If G≥13
+Then
+toString(G-10)→Str1
+sub("+3+4-3-2-1 0",2G-25,2)→Str2
+End
+If G=14
+"+4 OR -4"→Str2
+If Z=1
+"+1 OR -1"→Str2
+If Z=2
+"2"→Str1
+ClrHome
+Disp sub(Str0,2Z-1,2)+" "+sub("{NAMES}",13Z-12,13),"ATOMIC #: "+toString(Z),"GROUP: "+toString(G)+" PERIOD: "+toString(R),Str3,Str4,"VALENCE e-: "+Str1,"USUAL ION CHARGE: "+Str2
+If G=0
+Disp "(f-BLOCK, NO GROUP #)"
+Return
+Lbl B
+Input "GROUP (1-18)=",G
+Input "PERIOD (1-7)=",R
+0→Y
+For(Z,1,118)
+If L₁(Z)=G and 1+sum(Z>{2,10,18,36,54,86})=R
+Z→Y
+End
+ClrHome
+If Y=0
+Then
+Disp "NO ELEMENT THERE"
+Else
+Disp "GROUP "+toString(G)+" PERIOD "+toString(R),sub(Str0,2Y-1,2)+" "+sub("{NAMES}",13Y-12,13),"ATOMIC #: "+toString(Y)
+End
+Return
+Lbl C
+ClrHome
+Disp "TYPE SYMBOLS ONE AT A","TIME, TYPE 0 TO FINISH"
+0→N
+"X"→Str9
+While Str9≠"0"
+Input "SYMBOL:",Str9
+If Str9≠"0"
+Then
+prgmZSYM
+If Z=0
+Then
+Disp "NOT FOUND, SKIPPED"
+Else
+N+1→N
+If N=1
+Then
+{Z}→L₂
+Else
+augment(L₂,{Z})→L₂
+End
+End
+End
+End
+If N<2
+Then
+Disp "NEED 2 OR MORE"
+Return
+End
+{EN}→L₄
+N→dim(L₃)
+For(I,1,N)
+L₂(I)→Z
+L₁(Z)→G
+If G=0
+3→G
+(20(1+sum(Z>{2,10,18,36,54,86}))-G)→L₃(I)
+End
+Menu("ORDER BY","ATOMIC RADIUS",C1,"ELECTRONEGATIVITY",C2,"IONIZATION ENERGY",C3,"METALLIC CHARACTER",C4)
+Lbl C1
+"ATOMIC RADIUS"→Str3
+Goto C5
+Lbl C4
+"METALLIC CHARACTER"→Str3
+Goto C5
+Lbl C2
+"ELECTRONEGATIVITY"→Str3
+For(I,1,N)
+L₄(L₂(I))→L₃(I)
+If L₁(L₂(I))=18
+Disp "NOBLE GASES HAVE NO EN"
+End
+Goto C5
+Lbl C3
+"IONIZATION ENERGY"→Str3
+For(I,1,N)
+L₄(L₂(I))→L₃(I)
+End
+Lbl C5
+SortA(L₃,L₂)
+sub(Str0,2L₂(1)-1,2)→Str8
+prgmZTRIM
+Str8→Str7
+For(I,2,N)
+sub(Str0,2L₂(I)-1,2)→Str8
+prgmZTRIM
+Str7+" < "+Str8→Str7
+End
+Pause 
+ClrHome
+Output(1,1,"INCREASING")
+Output(2,1,Str3+":")
+Output(3,1,Str7)
+Output(8,1,"(SMALLEST TO LARGEST)")
+Output(10,1,"")
+Return
+Lbl Q
+ClrHome

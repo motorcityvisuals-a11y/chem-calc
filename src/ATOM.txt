@@ -1,6 +1,6 @@
 "{SYM}"→Str0
 ClrHome
-Menu("ATOM / ION","FROM SYMBOL + CHARGE",A,"FROM P, N, E COUNTS",B,"QUIT",Q)
+Menu("ATOM / ION","FROM SYMBOL + CHARGE",A,"FROM P, N, E COUNTS",B,"AVG ATOMIC MASS",C,"QUIT",Q)
 Lbl A
 Input "ATOMIC # (0=SYMBOL)=",Z
 If Z=0
@@ -28,6 +28,19 @@ Input "NEUTRONS=",N
 Input "ELECTRONS=",E
 ClrHome
 Disp "ELEMENT: "+sub(Str0,2Z-1,2),"ATOMIC #: "+toString(Z),"MASS #: "+toString(Z+N),"CHARGE: "+toString(Z-E)
+Return
+Lbl C
+ClrHome
+Disp "ISOTOPE MASSES AS LIST","EX- {62.93,64.93}"
+Input "MASSES:",L₁
+Disp "ABUNDANCES (% OR DEC.)","SAME ORDER"
+Input "ABUNDANCE:",L₂
+If dim(L₁)≠dim(L₂)
+Then
+Disp "LISTS NOT SAME LENGTH"
+Return
+End
+Disp "AVG ATOMIC MASS (amu)",sum(L₁*L₂)/sum(L₂)
 Return
 Lbl Q
 ClrHome

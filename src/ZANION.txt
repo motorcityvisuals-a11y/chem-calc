@@ -1,0 +1,17 @@
+Str2→Str9
+While length(Str9)<6
+Str9+" "→Str9
+End
+"{AKEYS}"→Str6
+6→W
+prgmZFIND
+If K=0
+Then
+Disp "UNKNOWN ANION"
+Return
+End
+sub("{ADISP}",6K-5,6)→Str8
+prgmZTRIM
+Str8→Str4
+{ACHG}→L₆
+L₆(K)→N

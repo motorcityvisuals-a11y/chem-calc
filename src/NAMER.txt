@@ -9,9 +9,9 @@ Then
 Str1→Str9
 prgmZSYM
 "UNKNOWN ELEMENT"→Str7
-If Z≥1 and Z≤86
+If Z≥1 and Z≤118
 Then
-sub(Str0,12Z-11,12)→Str8
+sub(Str0,13Z-12,13)→Str8
 prgmZTRIM
 Str8→Str7
 End
@@ -30,10 +30,10 @@ Then
 "UNKNOWN SECOND PART"→Str7
 Goto R
 End
-sub("{ANAMES}",12K-11,12)→Str8
+sub("{ANAMES}",20K-19,20)→Str8
 prgmZTRIM
 Str8→Str4
-sub("{AACIDS}",13K-12,13)→Str8
+sub("{AACIDS}",18K-17,18)→Str8
 prgmZTRIM
 Str8→Str5
 {ACHG}→L₆
@@ -53,14 +53,29 @@ Then
 "AMMONIUM "+Str4→Str7
 Goto R
 End
+If Str1="H3O"
+Then
+"HYDRONIUM "+Str4→Str7
+Goto R
+End
+If Str1="N" and Str2="H" and B=3
+Then
+"AMMONIA"→Str7
+Goto R
+End
+If Str1="C" and Str2="H" and B=4
+Then
+"METHANE"→Str7
+Goto R
+End
 Str1→Str9
 prgmZSYM
-If Z<1 or Z>86
+If Z<1 or Z>118
 Then
 "UNKNOWN FIRST PART"→Str7
 Goto R
 End
-sub(Str0,12Z-11,12)→Str8
+sub(Str0,13Z-12,13)→Str8
 prgmZTRIM
 Str8→Str3
 If max(Z={1,2,5,6,7,8,9,10,14,15,16,17,18,33,34,35,36,52,53,54,85,86})

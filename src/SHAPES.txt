@@ -1,0 +1,106 @@
+{GROUPS}→L₁
+ClrHome
+Menu("SHAPES AND BONDS","MOLECULE SHAPE (VSEPR)",A,"BOND TYPE (EN DIFF)",B,"QUIT",Q)
+Lbl A
+ClrHome
+Disp "TYPE IN CAPITALS","EX- CH4- CENTER C,","4 OUTER ATOMS, H EACH"
+Input "CENTRAL ATOM:",Str9
+prgmZSYM
+If Z=0
+Then
+Disp "NOT FOUND"
+Return
+End
+Z→Y
+L₁(Y)→G
+If G≥3 and G≤12 or G=0
+Then
+Disp "MAIN-GROUP CENTER ONLY"
+Return
+End
+G-10(G≥13)→V
+Input "# OF OUTER ATOMS=",N
+0→S
+0→T
+1→U
+For(J,1,N)
+"OUTER ATOM "+toString(J)+":"→Str1
+Input Str1,Str9
+prgmZSYM
+If J=1
+Z→A
+If Z≠A
+0→U
+L₁(Z)→H
+H-10(H≥13)→X
+S+X+(X≥4)(8-2X)→S
+T+X→T
+End
+Input "ION CHARGE (0=NONE)=",C
+V-C-S→E
+ClrHome
+If E<0
+Then
+Disp "CHECK ATOMS / CHARGE"
+Return
+End
+If fPart(E/2)
+Disp "ODD ELECTRON- ESTIMATE"
+int(E/2)→L
+If N=1
+Then
+"LINEAR"→Str3
+"180"→Str4
+"NONPOLAR"→Str5
+If Y≠A
+"POLAR"→Str5
+Else
+10(N+L)+L→K
+{20,30,31,40,41,42,50,51,52,53,60,61,62}→L₅
+0→M
+For(I,1,13)
+If L₅(I)=K
+I→M
+End
+If M=0
+Then
+Disp "SHAPE NOT IN TABLE"
+Return
+End
+sub("LINEAR              TRIGONAL PLANAR     BENT                TETRAHEDRAL         TRIGONAL PYRAMIDAL  BENT                TRIGONAL BIPYRAMIDALSEESAW              T-SHAPED            LINEAR              OCTAHEDRAL          SQUARE PYRAMIDAL    SQUARE PLANAR       ",20M-19,20)→Str8
+prgmZTRIM
+Str8→Str3
+sub("180     120     <120    109.5   107     104.5   90,120  <90,<120<90     180     90      <90     90      ",8M-7,8)→Str8
+prgmZTRIM
+Str8→Str4
+"POLAR"→Str5
+If U=1 and max(K={20,30,40,50,53,60,62})
+"NONPOLAR"→Str5
+End
+Disp "VALENCE e- TOTAL: "+toString(V+T-C),"BONDED ATOMS: "+toString(N),"LONE PAIRS ON CENTER: "+toString(L),"SHAPE: "+Str3,"ANGLE: "+Str4,"MOLECULE: "+Str5
+Return
+Lbl B
+{EN}→L₄
+Input "ELEMENT 1:",Str9
+prgmZSYM
+Z→A
+Input "ELEMENT 2:",Str9
+prgmZSYM
+If A=0 or Z=0
+Then
+Disp "NOT FOUND"
+Return
+End
+abs(L₄(A)-L₄(Z))→D
+ClrHome
+Disp "EN 1: "+toString(L₄(A)),"EN 2: "+toString(L₄(Z)),"DIFFERENCE: "+toString(D)
+If D<0.4
+Disp "NONPOLAR COVALENT"
+If D≥0.4 and D≤1.7
+Disp "POLAR COVALENT"
+If D>1.7
+Disp "IONIC"
+Disp "","UNDER 0.4 NONPOLAR","0.4-1.7 POLAR COVALENT","OVER 1.7 IONIC"
+Return
+Lbl Q
+ClrHome

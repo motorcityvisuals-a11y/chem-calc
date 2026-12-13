@@ -1,0 +1,128 @@
+"{SYM}"→Str0
+ClrHome
+Menu("NAME TO FORMULA","IONIC COMPOUND",A,"ACID",B,"COVALENT (PREFIXES)",C,"QUIT",Q)
+Lbl A
+ClrHome
+Disp "TYPE IN CAPITALS","CATION EX- NA, FE, NH4"
+Input "CATION:",Str1
+0→F
+If Str1="NH4" or Str1="H3O"
+Then
+Str1→Str3
+1→P
+1→F
+Else
+Str1→Str9
+prgmZSYM
+If Z=0
+Then
+Disp "UNKNOWN CATION"
+Return
+End
+sub(Str0,2Z-1,2)→Str8
+prgmZTRIM
+Str8→Str3
+{GROUPS}→L₁
+L₁(Z)→G
+0→P
+If G=1
+1→P
+If G=2
+2→P
+If max(Z={13,31})
+3→P
+If max(Z={30,48})
+2→P
+If Z=47
+1→P
+If P=0
+Then
+Disp "CHARGE= ROMAN NUMERAL","EX- IRON(III) = 3"
+Input "CHARGE=",P
+End
+If Z=80 and P=1
+Then
+"Hg2"→Str3
+2→P
+End
+End
+Disp "ANION EX- O, CL, NO3"
+Input "ANION:",Str2
+prgmZANION
+If K=0
+Return
+gcd(P,N)→D
+N/D→X
+P/D→Y
+Str3→Str7
+If X>1
+Then
+If F
+"("+Str3+")"→Str7
+Str7+toString(X)→Str7
+End
+Str4→Str8
+If Y>1
+Then
+If K>15
+"("+Str4+")"→Str8
+Str8+toString(Y)→Str8
+End
+ClrHome
+Output(1,1,"CATION CHARGE +"+toString(P))
+Output(2,1,"ANION CHARGE  -"+toString(N))
+Output(4,1,"FORMULA:")
+Output(5,1,Str7+Str8)
+Output(10,1,"")
+Return
+Lbl B
+ClrHome
+Disp "ACID- PICK THE ANION","HYDRO..IC- CL, BR, CN","..IC ACID- -ATE ION","..OUS ACID- -ITE ION"
+Input "ANION:",Str2
+prgmZANION
+If K=0
+Return
+"H"→Str7
+If N>1
+Str7+toString(N)→Str7
+ClrHome
+Output(1,1,"FORMULA:")
+Output(2,1,Str7+Str4)
+Output(10,1,"")
+Return
+Lbl C
+ClrHome
+Disp "PREFIX NUMBERS","MONO=1 DI=2 TRI=3","TETRA=4 PENTA=5 HEXA=6","HEPTA=7 OCTA=8","NONA=9 DECA=10","NO PREFIX ON 1ST = 1"
+Input "1ST ELEMENT:",Str9
+prgmZSYM
+If Z=0
+Then
+Disp "UNKNOWN"
+Return
+End
+sub(Str0,2Z-1,2)→Str8
+prgmZTRIM
+Str8→Str7
+Input "PREFIX NUMBER=",A
+If A>1
+Str7+toString(A)→Str7
+Input "2ND ELEMENT:",Str9
+prgmZSYM
+If Z=0
+Then
+Disp "UNKNOWN"
+Return
+End
+sub(Str0,2Z-1,2)→Str8
+prgmZTRIM
+Str7+Str8→Str7
+Input "PREFIX NUMBER=",B
+If B>1
+Str7+toString(B)→Str7
+ClrHome
+Output(1,1,"FORMULA:")
+Output(2,1,Str7)
+Output(10,1,"")
+Return
+Lbl Q
+ClrHome
