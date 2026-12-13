@@ -8,13 +8,13 @@ Return
 Lbl B
 Input "NUMBER=",X
 Input "SIG FIGS=",N
-If X=0
-Then
-Disp 0
-Return
-End
-int(log(abs(X)))→E
-Disp "ROUNDED:",round(X/10^(E-N+1),0)*10^(E-N+1)
+prgmZFMT
+ClrHome
+Output(1,1,"ROUNDED TO "+toString(N)+" SIG FIGS:")
+Output(2,1,Str7)
+Output(5,1,"SCIENTIFIC:")
+Output(6,1,Str5)
+Output(10,1,"")
 Return
 Lbl C
 Disp "X / RULE- KEEP FEWEST","SIG FIGS"
@@ -35,8 +35,9 @@ X/Z→R
 Lbl C3
 ClrHome
 Disp "CALCULATOR SAYS:",R
-int(log(abs(R)))→E
-Disp "KEEP "+toString(N)+" SIG FIGS","ANSWER:",round(R/10^(E-N+1),0)*10^(E-N+1)
+R→X
+prgmZFMT
+Disp "KEEP "+toString(N)+" SIG FIGS","ANSWER:",Str7,"SCIENTIFIC:",Str5
 Return
 Lbl D
 Disp "+- RULE- KEEP FEWEST","DECIMAL PLACES"
@@ -57,7 +58,17 @@ X-Z→R
 Lbl D3
 ClrHome
 Disp "CALCULATOR SAYS:",R
-Disp "KEEP "+toString(N)+" DECIMAL PLACES","ANSWER:",round(R,N)
+round(R,N)→X
+N→A
+If X≠0
+int(log(abs(X)))+1+A→N
+If N<1 or X=0
+Then
+Disp "ANSWER:",0
+Return
+End
+prgmZFMT
+Disp "KEEP "+toString(A)+" DECIMAL PLACES","ANSWER:",Str7
 Return
 Lbl Q
 ClrHome

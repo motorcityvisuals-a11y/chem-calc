@@ -1,10 +1,10 @@
 "{SYM}"→Str0
 ClrHome
-Menu("NUCLEAR DECAY","FIND PRODUCT",A,"FIND PARENT",B,"IDENTIFY DECAY TYPE",C,"QUIT",Q)
+Menu("NUCLEAR","FIND PRODUCT",A,"FIND PARENT",B,"IDENTIFY DECAY TYPE",C,"HALF-LIFE",H,"QUIT",Q)
 Lbl A
 Input "PARENT MASS #=",A
 Input "PARENT ATOMIC #=",Z
-Menu("PARTICLE GIVEN OFF","ALPHA  4/2 He",A1,"BETA  0/-1 e",A2,"POSITRON  0/+1 e",A3,"GAMMA  0/0",A4)
+Menu("DECAY TYPE","ALPHA  4/2 He",A1,"BETA  0/-1 e",A2,"POSITRON  0/+1 e",A3,"GAMMA  0/0",A4,"ELECTRON CAPTURE",A5,"NEUTRON  1/0 n",A6,"PROTON  1/1 p",A7)
 Lbl A1
 A-4→B
 Z-2→Y
@@ -20,6 +20,18 @@ Goto AD
 Lbl A4
 A→B
 Z→Y
+Goto AD
+Lbl A5
+A→B
+Z-1→Y
+Goto AD
+Lbl A6
+A-1→B
+Z→Y
+Goto AD
+Lbl A7
+A-1→B
+Z-1→Y
 Lbl AD
 ClrHome
 Disp "PRODUCT:","MASS #:   "+toString(B),"ATOMIC #: "+toString(Y),"ELEMENT:  "+sub(Str0,2Y-1,2)
@@ -27,7 +39,7 @@ Return
 Lbl B
 Input "PRODUCT MASS #=",B
 Input "PRODUCT ATOMIC #=",Y
-Menu("PARTICLE GIVEN OFF","ALPHA  4/2 He",B1,"BETA  0/-1 e",B2,"POSITRON  0/+1 e",B3,"GAMMA  0/0",B4)
+Menu("DECAY TYPE","ALPHA  4/2 He",B1,"BETA  0/-1 e",B2,"POSITRON  0/+1 e",B3,"GAMMA  0/0",B4,"ELECTRON CAPTURE",B5,"NEUTRON  1/0 n",B6,"PROTON  1/1 p",B7)
 Lbl B1
 B+4→A
 Y+2→Z
@@ -43,6 +55,18 @@ Goto BD
 Lbl B4
 B→A
 Y→Z
+Goto BD
+Lbl B5
+B→A
+Y+1→Z
+Goto BD
+Lbl B6
+B+1→A
+Y→Z
+Goto BD
+Lbl B7
+B+1→A
+Y+1→Z
 Lbl BD
 ClrHome
 Disp "PARENT:","MASS #:   "+toString(A),"ATOMIC #: "+toString(Z),"ELEMENT:  "+sub(Str0,2Z-1,2)
@@ -61,9 +85,46 @@ Disp "ALPHA DECAY (4/2 He)"
 If M=0 and N=⁻1
 Disp "BETA DECAY (0/-1 e)"
 If M=0 and N=1
-Disp "POSITRON (0/+1 e)"
+Disp "POSITRON (0/+1 e) OR","ELECTRON CAPTURE"
+If M=1 and N=0
+Disp "NEUTRON (1/0 n)"
+If M=1 and N=1
+Disp "PROTON (1/1 p)"
 If M=0 and N=0
 Disp "GAMMA (0/0)"
+Return
+Lbl H
+ClrHome
+Disp "AMOUNT LEFT=","START*(1/2)^(TIME/HALF)","USE SAME TIME UNITS"
+Menu("SOLVE FOR","AMOUNT LEFT",H1,"STARTING AMOUNT",H2,"TIME PASSED",H3,"HALF-LIFE",H4,"# OF HALF-LIVES",H5)
+Lbl H1
+Input "START AMOUNT=",S
+Input "TIME PASSED=",T
+Input "HALF-LIFE=",H
+Disp "HALF-LIVES:",T/H,"AMOUNT LEFT:",S*.5^(T/H)
+Return
+Lbl H2
+Input "AMOUNT LEFT=",R
+Input "TIME PASSED=",T
+Input "HALF-LIFE=",H
+Disp "HALF-LIVES:",T/H,"START AMOUNT:",R/.5^(T/H)
+Return
+Lbl H3
+Input "START AMOUNT=",S
+Input "AMOUNT LEFT=",R
+Input "HALF-LIFE=",H
+Disp "HALF-LIVES:",log(S/R)/log(2),"TIME PASSED:",H*log(S/R)/log(2)
+Return
+Lbl H4
+Input "START AMOUNT=",S
+Input "AMOUNT LEFT=",R
+Input "TIME PASSED=",T
+Disp "HALF-LIVES:",log(S/R)/log(2),"HALF-LIFE:",T*log(2)/log(S/R)
+Return
+Lbl H5
+Input "START AMOUNT=",S
+Input "AMOUNT LEFT=",R
+Disp "HALF-LIVES:",log(S/R)/log(2),"% LEFT:",100R/S
 Return
 Lbl Q
 ClrHome

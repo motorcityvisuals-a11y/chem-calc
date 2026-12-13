@@ -1,0 +1,152 @@
+"{SYM}"→Str0
+{MASS}→L₆
+ClrHome
+Menu("MOLES","MOLAR MASS + % COMP",A,"GRAMS/MOLES/PARTICLES",B,"EMPIRICAL FORMULA",C,"MOLECULAR FORMULA",D,"QUIT",Q)
+Lbl A
+ClrHome
+Disp "TYPE EACH ELEMENT AND","ITS TOTAL # OF ATOMS","Ca(NO3)2 = CA 1, N 2, O 6","TYPE 0 WHEN DONE"
+0→N
+"X"→Str9
+While Str9≠"0"
+Input "ELEMENT:",Str9
+If Str9≠"0"
+Then
+prgmZSYM
+If Z=0
+Then
+Disp "NOT FOUND, SKIPPED"
+Else
+Input "# OF ATOMS=",C
+N+1→N
+If N=1
+Then
+{Z}→L₂
+{C}→L₃
+Else
+augment(L₂,{Z})→L₂
+augment(L₃,{C})→L₃
+End
+End
+End
+End
+If N=0
+Return
+0→M
+For(I,1,N)
+M+L₆(L₂(I))L₃(I)→M
+End
+ClrHome
+Disp "MOLAR MASS (g/mol):",M
+For(I,1,N)
+sub(Str0,2L₂(I)-1,2)→Str8
+prgmZTRIM
+Disp Str8+": "+toString(round(100L₆(L₂(I))L₃(I)/M,2))+"%"
+If fPart(I/6)=0
+Pause 
+End
+Return
+Lbl B
+6.022ᴇ23→A
+ClrHome
+Disp "1 MOLE = 6.022x10^23","PARTICLES","MOLAR MASS- USE OPTION 1"
+Menu("CONVERT","GRAMS TO MOLES",B1,"MOLES TO GRAMS",B2,"MOLES TO PARTICLES",B3,"PARTICLES TO MOLES",B4,"GRAMS TO PARTICLES",B5,"PARTICLES TO GRAMS",B6,"MOLES GAS TO L (STP)",B7,"L GAS (STP) TO MOLES",B8)
+Lbl B1
+Input "GRAMS=",G
+Input "MOLAR MASS=",M
+Disp "MOLES=G/MM",G/M
+Return
+Lbl B2
+Input "MOLES=",N
+Input "MOLAR MASS=",M
+Disp "GRAMS=MOL*MM",NM
+Return
+Lbl B3
+Input "MOLES=",N
+Disp "PARTICLES=",NA
+Return
+Lbl B4
+Input "PARTICLES=",P
+Disp "MOLES=",P/A
+Return
+Lbl B5
+Input "GRAMS=",G
+Input "MOLAR MASS=",M
+Disp "MOLES=",G/M,"PARTICLES=",G/M*A
+Return
+Lbl B6
+Input "PARTICLES=",P
+Input "MOLAR MASS=",M
+Disp "MOLES=",P/A,"GRAMS=",P/A*M
+Return
+Lbl B7
+Input "MOLES=",N
+Disp "LITERS=MOL*22.4",22.4N
+Return
+Lbl B8
+Input "LITERS=",V
+Disp "MOLES=L/22.4",V/22.4
+Return
+Lbl C
+ClrHome
+Disp "TYPE EACH ELEMENT AND","ITS GRAMS OR PERCENT","TYPE 0 WHEN DONE"
+0→N
+"X"→Str9
+While Str9≠"0"
+Input "ELEMENT:",Str9
+If Str9≠"0"
+Then
+prgmZSYM
+If Z=0
+Then
+Disp "NOT FOUND, SKIPPED"
+Else
+Input "GRAMS OR %=",G
+N+1→N
+If N=1
+Then
+{Z}→L₂
+{G/L₆(Z)}→L₃
+Else
+augment(L₂,{Z})→L₂
+augment(L₃,{G/L₆(Z)})→L₃
+End
+End
+End
+End
+If N=0
+Return
+L₃/min(L₃)→L₄
+1→K
+While max(abs(K*L₄-round(K*L₄,0)))>0.1 and K<12
+K+1→K
+End
+round(K*L₄,0)→L₄
+""→Str7
+For(I,1,N)
+sub(Str0,2L₂(I)-1,2)→Str8
+prgmZTRIM
+Str7+Str8→Str7
+If L₄(I)>1
+Str7+toString(L₄(I))→Str7
+End
+ClrHome
+Disp "MOLE RATIO (/SMALLEST):"
+For(I,1,N)
+Disp round(L₃(I)/min(L₃),3)
+End
+Pause 
+ClrHome
+Output(1,1,"EMPIRICAL FORMULA:")
+Output(2,1,Str7)
+Output(10,1,"")
+Return
+Lbl D
+ClrHome
+Disp "USE OPTION 1 TO GET THE","EMPIRICAL FORMULA MASS"
+Input "EMPIRICAL MASS=",E
+Input "MOLAR MASS=",M
+round(M/E,0)→K
+Disp "MULTIPLY EVERY","SUBSCRIPT BY:",K
+Return
+Lbl Q
+ClrHome

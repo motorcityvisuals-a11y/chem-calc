@@ -1,6 +1,6 @@
 "{SYM}"→Str0
 ClrHome
-Menu("ATOM / ION","FROM SYMBOL + CHARGE",A,"FROM P, N, E COUNTS",B,"AVG ATOMIC MASS",C,"QUIT",Q)
+Menu("ATOM / ION","FROM SYMBOL + CHARGE",A,"FROM P, N, E COUNTS",B,"AVG ATOMIC MASS",C,"% ABUNDANCE (2 ISO)",D,"QUIT",Q)
 Lbl A
 Input "ATOMIC # (0=SYMBOL)=",Z
 If Z=0
@@ -41,6 +41,15 @@ Disp "LISTS NOT SAME LENGTH"
 Return
 End
 Disp "AVG ATOMIC MASS (amu)",sum(L₁*L₂)/sum(L₂)
+Return
+Lbl D
+ClrHome
+Disp "2 ISOTOPES, FIND % OF EACH"
+Input "AVG ATOMIC MASS=",M
+Input "ISOTOPE 1 MASS=",A
+Input "ISOTOPE 2 MASS=",B
+(M-B)/(A-B)→X
+Disp "ISOTOPE 1 %:",100X,"ISOTOPE 2 %:",100(1-X)
 Return
 Lbl Q
 ClrHome

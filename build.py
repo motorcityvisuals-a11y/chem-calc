@@ -30,6 +30,9 @@ assert GROUPS[25] == 8 and GROUPS[24] == 7 and GROUPS[79] == 12 and GROUPS[55] =
 # ionization-energy ordering; 0 = unknown.
 EN = [2.20,4.5,0.98,1.57,2.04,2.55,3.04,3.44,3.98,4.4,0.93,1.31,1.61,1.90,2.19,2.58,3.16,3.5,0.82,1.00,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.90,1.65,1.81,2.01,2.18,2.55,2.96,3.00,0.82,0.95,1.22,1.33,1.6,2.16,1.9,2.2,2.28,2.20,1.93,1.69,1.78,1.96,2.05,2.1,2.66,2.8,0.79,0.89,1.10,1.12,1.13,1.14,1.13,1.17,1.2,1.2,1.1,1.22,1.23,1.24,1.25,1.1,1.27,1.3,1.5,2.36,1.9,2.2,2.20,2.28,2.54,2.00,1.62,1.87,2.02,2.0,2.2,2.7,0.7,0.9,1.1,1.3,1.5,1.38,1.36,1.28,1.13,1.28,1.3,1.3,1.3,1.3,1.3,1.3,1.3] + [0]*15
 assert len(EN) == 118
+# standard atomic masses (g/mol); radioactive elements use the most stable isotope's mass number
+MASS = [1.008,4.003,6.94,9.012,10.81,12.01,14.01,16.00,19.00,20.18,22.99,24.31,26.98,28.09,30.97,32.06,35.45,39.95,39.10,40.08,44.96,47.87,50.94,52.00,54.94,55.85,58.93,58.69,63.55,65.38,69.72,72.63,74.92,78.97,79.90,83.80,85.47,87.62,88.91,91.22,92.91,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.50,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,262,267,268,269,270,277,278,281,282,285,286,289,290,293,294,294]
+assert len(MASS) == 118 and MASS[5] == 12.01 and MASS[25] == 55.85 and MASS[78] == 196.97
 # key typed, how it is written, ion name, acid name (* = special name, not "... ACID"), charge
 ANIONS = [l.split("|") for l in """F|F|FLUORIDE|HYDROFLUORIC|1
 CL|Cl|CHLORIDE|HYDROCHLORIC|1
@@ -46,6 +49,9 @@ C|C|CARBIDE|*METHANE|4
 SI|Si|SILICIDE|*SILANE|4
 B|B|BORIDE|*BORANE|3
 H|H|HYDRIDE|*HYDROGEN GAS|1
+AT|At|ASTATIDE|HYDROASTATIC|1
+SB|Sb|ANTIMONIDE|*STIBINE|3
+GE|Ge|GERMANIDE|*GERMANE|4
 O2|O2|PEROXIDE|*HYDROGEN PEROXIDE|2
 N3|N3|AZIDE|HYDRAZOIC|1
 OH|OH|HYDROXIDE|*WATER|1
@@ -95,7 +101,9 @@ FILL = {
     "{ANAMES}": "".join(a[2].ljust(20) for a in ANIONS),
     "{AACIDS}": "".join(a[3].ljust(18) for a in ANIONS),
     "{ACHG}": "{" + ",".join(a[4] for a in ANIONS) + "}",
+    "{NMONO}": str(next(i for i, a in enumerate(ANIONS) if a[0] == "O2")),
     "{GROUPS}": "{" + ",".join(map(str, GROUPS)) + "}",
+    "{MASS}": "{" + ",".join(map(str, MASS)) + "}",
     "{EN}": "{" + ",".join(map(str, EN)) + "}",
 }
 

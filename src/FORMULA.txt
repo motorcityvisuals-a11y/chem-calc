@@ -64,7 +64,7 @@ End
 Str4→Str8
 If Y>1
 Then
-If K>15
+If K>{NMONO}
 "("+Str4+")"→Str8
 Str8+toString(Y)→Str8
 End

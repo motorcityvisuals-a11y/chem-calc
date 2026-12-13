@@ -1,5 +1,5 @@
 ClrHome
-Menu("D=M/V  SOLVE FOR","DENSITY",1,"MASS",2,"VOLUME",3,"QUIT",Q)
+Menu("D=M/V  SOLVE FOR","DENSITY",1,"MASS",2,"VOLUME",3,"VOLUME BY DISPLACEMENT",4,"VOLUME OF BOX LxWxH",5,"QUIT",Q)
 Lbl 1
 Input "MASS (g)=",M
 Input "VOLUME (cm3)=",V
@@ -14,6 +14,17 @@ Lbl 3
 Input "MASS=",M
 Input "DENSITY=",D
 Disp "V=M/D","VOLUME=",M/D
+Return
+Lbl 4
+Input "START WATER LEVEL=",A
+Input "END WATER LEVEL=",B
+Disp "V=END-START","VOLUME (mL=cm3)=",B-A
+Return
+Lbl 5
+Input "LENGTH=",A
+Input "WIDTH=",B
+Input "HEIGHT=",C
+Disp "V=LxWxH","VOLUME=",ABC
 Return
 Lbl Q
 ClrHome

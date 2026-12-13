@@ -1,5 +1,6 @@
 "{SYM}"→Str0
 {GROUPS}→L₁
+{MASS}→L₅
 ClrHome
 Menu("PERIODIC TABLE","ELEMENT INFO",A,"FIND BY GROUP/PERIOD",B,"ORDER BY A TREND",C,"QUIT",Q)
 Lbl A
@@ -59,7 +60,7 @@ If Z=1
 If Z=2
 "2"→Str1
 ClrHome
-Disp sub(Str0,2Z-1,2)+" "+sub("{NAMES}",13Z-12,13),"ATOMIC #: "+toString(Z),"GROUP: "+toString(G)+" PERIOD: "+toString(R),Str3,Str4,"VALENCE e-: "+Str1,"USUAL ION CHARGE: "+Str2
+Disp sub(Str0,2Z-1,2)+" "+sub("{NAMES}",13Z-12,13),"ATOMIC #: "+toString(Z),"ATOMIC MASS: "+toString(L₅(Z)),"GROUP: "+toString(G)+" PERIOD: "+toString(R),Str3,Str4,"VALENCE e-: "+Str1,"USUAL ION CHARGE: "+Str2
 If G=0
 Disp "(f-BLOCK, NO GROUP #)"
 Return
