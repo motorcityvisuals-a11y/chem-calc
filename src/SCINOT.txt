@@ -1,3 +1,5 @@
+Normal
+Float
 ClrHome
 Menu("SCI NOTATION","STANDARD TO SCI",A,"SCI TO STANDARD",B,"QUIT",Q)
 Lbl A
@@ -19,6 +21,19 @@ Return
 Lbl B
 Input "COEFFICIENT=",M
 Input "EXPONENT=",E
+If fPart(E) or abs(E)>99
+Then
+Disp "ERROR: EXPONENT MUST BE A","WHOLE NUMBER -99 TO 99"
+Return
+End
+If M≠0
+Then
+If log(abs(M))+E≥100 or log(abs(M))+E<⁻99
+Then
+Disp "ERROR: TOO BIG OR TOO","SMALL FOR THE TI-84"
+Return
+End
+End
 If M=0
 Then
 Disp "0"

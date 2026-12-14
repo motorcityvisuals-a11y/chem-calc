@@ -1,13 +1,23 @@
+Normal
+Float
 ClrHome
 Menu("SIG FIGS","COUNT SIG FIGS",A,"ROUND TO N SIG FIGS",B,"MULTIPLY / DIVIDE",C,"ADD / SUBTRACT",D,"QUIT",Q)
 Lbl A
 Input "NUMBER:",Str9
+prgmZNUM
+If V
+Return
 prgmZSF
 Disp "SIG FIGS:",S
 Return
 Lbl B
 Input "NUMBER=",X
 Input "SIG FIGS=",N
+If N<1 or N>10 or fPart(N)
+Then
+Disp "ERROR: SIG FIGS MUST BE","A WHOLE NUMBER 1 TO 10"
+Return
+End
 prgmZFMT
 ClrHome
 Output(1,1,"ROUNDED TO "+toString(N)+" SIG FIGS:")
@@ -19,18 +29,29 @@ Return
 Lbl C
 Disp "X / RULE- KEEP FEWEST","SIG FIGS"
 Input "FIRST:",Str9
+prgmZNUM
+If V
+Return
 prgmZSF
 S→A
 expr(Str9)→X
 Input "SECOND:",Str9
+prgmZNUM
+If V
+Return
 prgmZSF
-min(A,S)→N
+min(10,min(A,S))→N
 expr(Str9)→Z
 Menu("OPERATION","MULTIPLY",C1,"DIVIDE",C2)
 Lbl C1
 X*Z→R
 Goto C3
 Lbl C2
+If Z=0
+Then
+Disp "ERROR: CANNOT DIVIDE BY 0"
+Return
+End
 X/Z→R
 Lbl C3
 ClrHome
@@ -42,10 +63,16 @@ Return
 Lbl D
 Disp "+- RULE- KEEP FEWEST","DECIMAL PLACES"
 Input "FIRST:",Str9
+prgmZNUM
+If V
+Return
 prgmZSF
 D→A
 expr(Str9)→X
 Input "SECOND:",Str9
+prgmZNUM
+If V
+Return
 prgmZSF
 min(A,D)→N
 expr(Str9)→Z
@@ -60,13 +87,20 @@ ClrHome
 Disp "CALCULATOR SAYS:",R
 round(R,N)→X
 N→A
-If X≠0
-int(log(abs(X)))+1+A→N
-If N<1 or X=0
+If X=0
 Then
-Disp "ANSWER:",0
+"0"→Str7
+If A>0
+Then
+"0."→Str7
+For(J,1,A)
+Str7+"0"→Str7
+End
+End
+Disp "KEEP "+toString(A)+" DECIMAL PLACES","ANSWER:",Str7
 Return
 End
+min(10,max(1,int(log(abs(X)))+1+A))→N
 prgmZFMT
 Disp "KEEP "+toString(A)+" DECIMAL PLACES","ANSWER:",Str7
 Return

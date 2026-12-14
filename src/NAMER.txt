@@ -3,6 +3,11 @@ ClrHome
 Disp "TYPE IN CAPITALS","EX- PbO2 IS PB, 1","THEN O, 2","Co(NO3)2 IS CO, 1","THEN NO3, 2","ONE ELEMENT- 2ND PART 0"
 Input "FIRST PART:",Str1
 Input "SUBSCRIPT:",A
+If A<1 or A>10 or fPart(A)
+Then
+Disp "ERROR: SUBSCRIPT MUST BE","A WHOLE NUMBER 1 TO 10"
+Return
+End
 Input "SECOND PART:",Str2
 If Str2="0"
 Then
@@ -18,6 +23,11 @@ End
 Goto R
 End
 Input "SUBSCRIPT:",B
+If B<1 or B>10 or fPart(B)
+Then
+Disp "ERROR: SUBSCRIPT MUST BE","A WHOLE NUMBER 1 TO 10"
+Return
+End
 Str2→Str9
 While length(Str9)<6
 Str9+" "→Str9

@@ -4,6 +4,11 @@ Menu("NUCLEAR","FIND PRODUCT",A,"FIND PARENT",B,"IDENTIFY DECAY TYPE",C,"HALF-LI
 Lbl A
 Input "PARENT MASS #=",A
 Input "PARENT ATOMIC #=",Z
+If Z<1 or Z>118 or A<Z or fPart(A) or fPart(Z)
+Then
+Disp "ERROR: NO ELEMENT- CHECK","MASS # AND ATOMIC #"
+Return
+End
 Menu("DECAY TYPE","ALPHA  4/2 He",A1,"BETA  0/-1 e",A2,"POSITRON  0/+1 e",A3,"GAMMA  0/0",A4,"ELECTRON CAPTURE",A5,"NEUTRON  1/0 n",A6,"PROTON  1/1 p",A7)
 Lbl A1
 A-4→B
@@ -33,6 +38,11 @@ Lbl A7
 A-1→B
 Z-1→Y
 Lbl AD
+If Y<1 or Y>118 or B<Y or fPart(B) or fPart(Y)
+Then
+Disp "ERROR: NO ELEMENT- CHECK","MASS # AND ATOMIC #"
+Return
+End
 ClrHome
 Disp "PRODUCT:","MASS #:   "+toString(B),"ATOMIC #: "+toString(Y),"ELEMENT:  "+sub(Str0,2Y-1,2)
 Return
@@ -68,6 +78,11 @@ Lbl B7
 B+1→A
 Y+1→Z
 Lbl BD
+If Z<1 or Z>118 or A<Z or fPart(A) or fPart(Z)
+Then
+Disp "ERROR: NO ELEMENT- CHECK","MASS # AND ATOMIC #"
+Return
+End
 ClrHome
 Disp "PARENT:","MASS #:   "+toString(A),"ATOMIC #: "+toString(Z),"ELEMENT:  "+sub(Str0,2Z-1,2)
 Return
@@ -92,6 +107,8 @@ If M=1 and N=1
 Disp "PROTON (1/1 p)"
 If M=0 and N=0
 Disp "GAMMA (0/0)"
+If not(M=4 and N=2 or M=0 and abs(N)≤1 or M=1 and N≥0 and N≤1)
+Disp "NOT ONE SINGLE KNOWN","DECAY- MAY BE SEVERAL"
 Return
 Lbl H
 ClrHome
@@ -101,29 +118,69 @@ Lbl H1
 Input "START AMOUNT=",S
 Input "TIME PASSED=",T
 Input "HALF-LIFE=",H
+If S≤0 or T<0 or H≤0
+Then
+Disp "ERROR: AMOUNTS AND TIMES","MUST BE >0"
+Return
+End
 Disp "HALF-LIVES:",T/H,"AMOUNT LEFT:",S*.5^(T/H)
 Return
 Lbl H2
 Input "AMOUNT LEFT=",R
 Input "TIME PASSED=",T
 Input "HALF-LIFE=",H
+If R≤0 or T<0 or H≤0
+Then
+Disp "ERROR: AMOUNTS AND TIMES","MUST BE >0"
+Return
+End
 Disp "HALF-LIVES:",T/H,"START AMOUNT:",R/.5^(T/H)
 Return
 Lbl H3
 Input "START AMOUNT=",S
 Input "AMOUNT LEFT=",R
 Input "HALF-LIFE=",H
+If S≤0 or R≤0 or H≤0
+Then
+Disp "ERROR: AMOUNTS AND TIMES","MUST BE >0"
+Return
+End
+If R>S
+Then
+Disp "ERROR: AMOUNT LEFT CANNOT","BE MORE THAN START"
+Return
+End
 Disp "HALF-LIVES:",log(S/R)/log(2),"TIME PASSED:",H*log(S/R)/log(2)
 Return
 Lbl H4
 Input "START AMOUNT=",S
 Input "AMOUNT LEFT=",R
 Input "TIME PASSED=",T
+If S≤0 or R≤0 or T≤0
+Then
+Disp "ERROR: AMOUNTS AND TIMES","MUST BE >0"
+Return
+End
+If R≥S
+Then
+Disp "ERROR: AMOUNT LEFT MUST","BE LESS THAN START"
+Return
+End
 Disp "HALF-LIVES:",log(S/R)/log(2),"HALF-LIFE:",T*log(2)/log(S/R)
 Return
 Lbl H5
 Input "START AMOUNT=",S
 Input "AMOUNT LEFT=",R
+If S≤0 or R≤0
+Then
+Disp "ERROR: AMOUNTS AND TIMES","MUST BE >0"
+Return
+End
+If R>S
+Then
+Disp "ERROR: AMOUNT LEFT CANNOT","BE MORE THAN START"
+Return
+End
 Disp "HALF-LIVES:",log(S/R)/log(2),"% LEFT:",100R/S
 Return
 Lbl Q

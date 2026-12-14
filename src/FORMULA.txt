@@ -39,6 +39,11 @@ If P=0
 Then
 Disp "CHARGE= ROMAN NUMERAL","EX- IRON(III) = 3"
 Input "CHARGE=",P
+If P<1 or P>7 or fPart(P)
+Then
+Disp "ERROR: CHARGE MUST BE A","WHOLE NUMBER 1 TO 7"
+Return
+End
 End
 If Z=80 and P=1
 Then
@@ -104,6 +109,11 @@ sub(Str0,2Z-1,2)→Str8
 prgmZTRIM
 Str8→Str7
 Input "PREFIX NUMBER=",A
+If A<1 or A>10 or fPart(A)
+Then
+Disp "ERROR: PREFIX NUMBER","MUST BE 1 TO 10"
+Return
+End
 If A>1
 Str7+toString(A)→Str7
 Input "2ND ELEMENT:",Str9
@@ -117,6 +127,11 @@ sub(Str0,2Z-1,2)→Str8
 prgmZTRIM
 Str7+Str8→Str7
 Input "PREFIX NUMBER=",B
+If B<1 or B>10 or fPart(B)
+Then
+Disp "ERROR: PREFIX NUMBER","MUST BE 1 TO 10"
+Return
+End
 If B>1
 Str7+toString(B)→Str7
 ClrHome

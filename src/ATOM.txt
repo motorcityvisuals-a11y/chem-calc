@@ -8,6 +8,11 @@ Then
 Input "SYMBOL (CAPS):",Str9
 prgmZSYM
 End
+If fPart(Z)
+Then
+Disp "ERROR: ATOMIC # MUST BE","A WHOLE NUMBER"
+Return
+End
 If Z<1 or Z>118
 Then
 Disp "NOT FOUND"
@@ -15,6 +20,11 @@ Return
 End
 Input "MASS #=",A
 Input "CHARGE (0=NONE)=",C
+If A<Z or fPart(A) or fPart(C) or Z-C<0
+Then
+Disp "ERROR: MASS # MUST BE A","WHOLE # NOT BELOW ATOMIC #","AND CHARGE NOT ABOVE IT"
+Return
+End
 ClrHome
 Disp "ELEMENT:   "+sub(Str0,2Z-1,2),"PROTONS:   "+toString(Z),"NEUTRONS:  "+toString(A-Z),"ELECTRONS: "+toString(Z-C),"MASS #:    "+toString(A)
 If C>0
@@ -26,6 +36,11 @@ Lbl B
 Input "PROTONS=",Z
 Input "NEUTRONS=",N
 Input "ELECTRONS=",E
+If Z<1 or Z>118 or N<0 or E<0 or fPart(Z) or fPart(N) or fPart(E)
+Then
+Disp "ERROR: PROTONS 1-118,","NEUTRONS AND ELECTRONS","WHOLE NUMBERS NOT <0"
+Return
+End
 ClrHome
 Disp "ELEMENT: "+sub(Str0,2Z-1,2),"ATOMIC #: "+toString(Z),"MASS #: "+toString(Z+N),"CHARGE: "+toString(Z-E)
 Return
@@ -40,6 +55,11 @@ Then
 Disp "LISTS NOT SAME LENGTH"
 Return
 End
+If min(L₂)<0 or sum(L₂)=0 or min(L₁)≤0
+Then
+Disp "ERROR: MASSES MUST BE >0","ABUNDANCES NOT <0","AND NOT ALL 0"
+Return
+End
 Disp "AVG ATOMIC MASS (amu)",sum(L₁*L₂)/sum(L₂)
 Return
 Lbl D
@@ -48,8 +68,18 @@ Disp "2 ISOTOPES, FIND % OF EACH"
 Input "AVG ATOMIC MASS=",M
 Input "ISOTOPE 1 MASS=",A
 Input "ISOTOPE 2 MASS=",B
+If A=B
+Then
+Disp "ERROR: ISOTOPE MASSES","MUST BE DIFFERENT"
+Return
+End
 (M-B)/(A-B)→X
-Disp "ISOTOPE 1 %:",100X,"ISOTOPE 2 %:",100(1-X)
+If X<0 or X>1
+Then
+Disp "ERROR: AVERAGE MUST BE","BETWEEN THE 2 MASSES"
+Return
+End
+Disp "ISOTOPE 1 %:",round(100X,6),"ISOTOPE 2 %:",round(100(1-X),6)
 Return
 Lbl Q
 ClrHome

@@ -17,6 +17,10 @@ Then
 Disp "NOT FOUND, SKIPPED"
 Else
 Input "# OF ATOMS=",C
+While C<1 or fPart(C)
+Disp "ERROR: WHOLE NUMBER >0"
+Input "# OF ATOMS=",C
+End
 N+1→N
 If N=1
 Then
@@ -53,37 +57,77 @@ Menu("CONVERT","GRAMS TO MOLES",B1,"MOLES TO GRAMS",B2,"MOLES TO PARTICLES",B3,"
 Lbl B1
 Input "GRAMS=",G
 Input "MOLAR MASS=",M
+If G<0 or M≤0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "MOLES=G/MM",G/M
 Return
 Lbl B2
 Input "MOLES=",N
 Input "MOLAR MASS=",M
-Disp "GRAMS=MOL*MM",NM
+If N<0 or M≤0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
+Disp "GRAMS=MOL*MM",N*M
 Return
 Lbl B3
 Input "MOLES=",N
-Disp "PARTICLES=",NA
+If N<0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
+Disp "PARTICLES=",N*A
 Return
 Lbl B4
 Input "PARTICLES=",P
+If P<0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "MOLES=",P/A
 Return
 Lbl B5
 Input "GRAMS=",G
 Input "MOLAR MASS=",M
+If G<0 or M≤0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "MOLES=",G/M,"PARTICLES=",G/M*A
 Return
 Lbl B6
 Input "PARTICLES=",P
 Input "MOLAR MASS=",M
+If P<0 or M≤0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "MOLES=",P/A,"GRAMS=",P/A*M
 Return
 Lbl B7
 Input "MOLES=",N
+If N<0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "LITERS=MOL*22.4",22.4N
 Return
 Lbl B8
 Input "LITERS=",V
+If V<0
+Then
+Disp "ERROR: AMOUNTS CANNOT BE","<0, MOLAR MASS MUST BE >0"
+Return
+End
 Disp "MOLES=L/22.4",V/22.4
 Return
 Lbl C
@@ -101,6 +145,10 @@ Then
 Disp "NOT FOUND, SKIPPED"
 Else
 Input "GRAMS OR %=",G
+While G≤0
+Disp "ERROR: MUST BE >0"
+Input "GRAMS OR %=",G
+End
 N+1→N
 If N=1
 Then
@@ -120,6 +168,8 @@ L₃/min(L₃)→L₄
 While max(abs(K*L₄-round(K*L₄,0)))>0.1 and K<12
 K+1→K
 End
+If max(abs(K*L₄-round(K*L₄,0)))>0.1
+Disp "NO SMALL WHOLE RATIO-","CHECK DATA. BEST GUESS:"
 round(K*L₄,0)→L₄
 ""→Str7
 For(I,1,N)
@@ -145,6 +195,11 @@ ClrHome
 Disp "USE OPTION 1 TO GET THE","EMPIRICAL FORMULA MASS"
 Input "EMPIRICAL MASS=",E
 Input "MOLAR MASS=",M
+If E≤0 or M<E
+Then
+Disp "ERROR: MOLAR MASS MUST BE","AT LEAST EMPIRICAL MASS"
+Return
+End
 round(M/E,0)→K
 Disp "MULTIPLY EVERY","SUBSCRIPT BY:",K
 Return

@@ -2,7 +2,8 @@
 import random, sys, os
 from decimal import Decimal as D, ROUND_HALF_UP, getcontext
 sys.path.insert(0, os.path.dirname(__file__))
-from tibasic import run, TIError
+from tibasic import run, TIError, load_sources
+SOURCES, _ = load_sources()
 getcontext().prec = 60
 SRC = open(os.path.join(os.path.dirname(__file__), "..", "src", "SNC.txt")).read()
 
@@ -69,7 +70,8 @@ def check(mode, typed, power=None):
     inp = [str(mode), typed] + ([power] if mode == 2 else [])
     exp = expected(typed, power if mode == 2 else None)
     try:
-        scr = run(SRC, inp)
+        srcs = dict(SOURCES); srcs['SNC'] = SRC
+        scr = [x for x in run('SNC', inp, srcs).screen if x != '--CLR--']
     except TIError as err:
         return f"CRASH {err}"
     except IndexError:

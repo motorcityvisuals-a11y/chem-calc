@@ -67,6 +67,11 @@ Return
 Lbl B
 Input "GROUP (1-18)=",G
 Input "PERIOD (1-7)=",R
+If G<1 or G>18 or R<1 or R>7 or fPart(G) or fPart(R)
+Then
+Disp "ERROR: GROUP 1-18 AND","PERIOD 1-7, WHOLE NUMBERS"
+Return
+End
 0→Y
 For(Z,1,118)
 If L₁(Z)=G and 1+sum(Z>{2,10,18,36,54,86})=R

@@ -8,8 +8,13 @@ int(log(abs(X)))→G
 round(abs(X)/10^(G-N+1),0)→F
 If F≥10^N
 Then
-F/10→F
 G+1→G
+round(abs(X)/10^(G-N+1),0)→F
+End
+If F<10^(N-1)
+Then
+G-1→G
+round(abs(X)/10^(G-N+1),0)→F
 End
 toString(F)→Str8
 G+1→H

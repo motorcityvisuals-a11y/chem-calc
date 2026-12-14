@@ -3,7 +3,17 @@ Disp "TYPE VALUES AS A LIST","EX- {2.3,2.34,2.33}"
 Input "MEASURED:",L₁
 Input "ACTUAL VALUE:",A
 Input "CUTOFF % (5 IF UNSURE)=",C
+If A=0 or C<0
+Then
+Disp "ERROR: ACTUAL VALUE CANNOT","BE 0, CUTOFF CANNOT BE <0"
+Return
+End
 mean(L₁)→M
+If M=0
+Then
+Disp "ERROR: AVERAGE IS 0,","CANNOT FIND % SPREAD"
+Return
+End
 abs(M-A)/abs(A)*100→E
 (max(L₁)-min(L₁))/abs(M)*100→R
 ClrHome

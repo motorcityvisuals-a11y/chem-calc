@@ -1,3 +1,5 @@
+Normal
+Float
 Lbl M
 0→T
 Menu("UNIT CONVERTER 1/2","LENGTH",1,"TEMPERATURE",TP,"AREA",2,"VOLUME",3,"MASS / WEIGHT",4,"TIME",5,"SPEED",6,"NEXT PAGE",N,"QUIT",Q)
@@ -65,9 +67,24 @@ ClrHome
 Input "VALUE=",V
 If T
 Then
+If (A=1)(V<⁻273.15) or (A=2)(V<⁻459.67) or (A≥3)(V<0)
+Then
+Disp "ERROR: BELOW ABSOLUTE","ZERO"
+Pause 
+Goto U
+End
 (A=1)(V+273.15)+(A=2)((V-32)5/9+273.15)+(A=3)V+(A=4)5V/9→K
 (B=1)(K-273.15)+(B=2)((K-273.15)9/5+32)+(B=3)K+(B=4)9K/5→X
 Else
+If V≠0
+Then
+If log(abs(V))+log(L₁(A))-log(L₁(B))≥99.99
+Then
+Disp "ERROR: ANSWER TOO BIG","FOR THE TI-84"
+Pause 
+Goto U
+End
+End
 V*L₁(A)/L₁(B)→X
 End
 ClrHome

@@ -20,6 +20,11 @@ Return
 End
 G-10(G≥13)→V
 Input "# OF OUTER ATOMS=",N
+If N<1 or N>6 or fPart(N)
+Then
+Disp "ERROR: OUTER ATOMS MUST","BE A WHOLE NUMBER 1-6"
+Return
+End
 0→S
 0→T
 1→U
@@ -27,6 +32,16 @@ For(J,1,N)
 "OUTER ATOM "+toString(J)+":"→Str1
 Input Str1,Str9
 prgmZSYM
+If Z=0
+Then
+Disp "ERROR: UNKNOWN ATOM"
+Return
+End
+If L₁(Z)≥3 and L₁(Z)≤12 or L₁(Z)=0
+Then
+Disp "ERROR: OUTER ATOMS MUST","BE MAIN-GROUP"
+Return
+End
 If J=1
 Z→A
 If Z≠A
@@ -77,10 +92,11 @@ Str8→Str4
 If U=1 and max(K={20,30,40,50,53,60,62})
 "NONPOLAR"→Str5
 End
-Disp "VALENCE e- TOTAL: "+toString(V+T-C),"BONDED ATOMS: "+toString(N),"LONE PAIRS ON CENTER: "+toString(L),"SHAPE: "+Str3,"ANGLE: "+Str4,"MOLECULE: "+Str5
+Disp "VALENCE e- TOTAL: "+toString(V+T-C),"BONDED ATOMS: "+toString(N),"LONE PAIRS ON CENTER: "+toString(L),"SHAPE:",Str3,"ANGLE: "+Str4,"MOLECULE: "+Str5
 Return
 Lbl B
 {EN}→L₄
+{GROUPS}→L₁
 Input "ELEMENT 1:",Str9
 prgmZSYM
 Z→A
@@ -89,6 +105,11 @@ prgmZSYM
 If A=0 or Z=0
 Then
 Disp "NOT FOUND"
+Return
+End
+If L₁(A)=18 or L₁(Z)=18 or L₄(A)=0 or L₄(Z)=0
+Then
+Disp "ERROR: NO EN VALUE FOR","NOBLE GASES OR ELEMENTS","PAST 103"
 Return
 End
 abs(L₄(A)-L₄(Z))→D

@@ -15,6 +15,17 @@ Return
 End
 Input "ION CHARGE (0=NONE)=",C
 Z-C→T
+If fPart(Z) or fPart(C) or T<0 or T>118
+Then
+Disp "ERROR: CHECK ATOMIC # AND","CHARGE (0-118 ELECTRONS)"
+Return
+End
+If T=0
+Then
+ClrHome
+Disp sub(Str0,2Z-1,2)+" ION HAS","NO ELECTRONS LEFT"
+Return
+End
 {1,2,2,3,3,4,3,4,5,4,5,6,4,5,6,7,5,6,7}→L₁
 {0,0,1,0,1,0,2,1,0,2,1,0,3,2,1,0,3,2,1}→L₂
 19→dim(L₃)
@@ -121,12 +132,27 @@ Disp "NOBLE GAS CORE ATOMIC #","He=2 Ne=10 Ar=18 Kr=36","Xe=54 Rn=86  NONE=0"
 Input "CORE=",N
 Disp "TYPE SUPERSCRIPTS AS","LIST, EX- {2,2,6,2,4}"
 Input "LIST:",L₁
+If max(N={0,2,10,18,36,54,86})=0
+Then
+Disp "ERROR: CORE MUST BE 0, 2,","10, 18, 36, 54 OR 86"
+Return
+End
 N+sum(L₁)→Z
+If Z<1 or Z>118 or min(L₁)<0 or max(fPart(L₁))
+Then
+Disp "ERROR: TOTAL MUST BE","1-118 ELECTRONS"
+Return
+End
 ClrHome
 Disp "ELECTRONS: "+toString(Z),"ELEMENT:   "+sub(Str0,2Z-1,2),"(IF NEUTRAL ATOM)"
 Return
 Lbl C
 Input "ENERGY LEVEL n=",N
+If N<1 or fPart(N)
+Then
+Disp "ERROR: n MUST BE A","WHOLE NUMBER 1 OR MORE"
+Return
+End
 ClrHome
 Disp "LEVEL n="+toString(N),"SUBLEVELS: "+toString(N),"ORBITALS: n²="+toString(N²),"MAX e-: 2n²="+toString(2N²),"","s=1 ORB 2e  p=3 ORB 6e","d=5 ORB 10e f=7 ORB 14e","1 ORBITAL HOLDS 2e-"
 Return

@@ -61,6 +61,14 @@ Input "PREFIX POWER=",G
 Lbl C
 ClrHome
 Input "VALUE=",X
+If X≠0
+Then
+If log(abs(X))+F-G≥100 or log(abs(X))+F-G<⁻99
+Then
+Disp "ERROR: ANSWER TOO BIG OR","TOO SMALL FOR TI-84"
+Return
+End
+End
 If F≥G
 Then
 Disp "MOVE DECIMAL RIGHT",F-G
@@ -80,6 +88,10 @@ Input "TOP=",T
 If T≠0
 Then
 Input "BOTTOM=",U
+While U=0
+Disp "ERROR: BOTTOM CANNOT BE 0"
+Input "BOTTOM=",U
+End
 Y*T/U→Y
 Disp "SO FAR:",Y
 End
@@ -90,6 +102,11 @@ Lbl S
 ClrHome
 Disp "FOR cm2 OR cm3 ETC.","PICK PREFIXES NEXT"
 Input "POWER (2 OR 3)=",N
+If N≠2 and N≠3
+Then
+Disp "ERROR: POWER MUST BE 2","(AREA) OR 3 (VOLUME)"
+Return
+End
 Menu("FROM PREFIX","k",S1,"BASE",S2,"d",S3,"c",S4,"m",S5)
 Lbl S1
 3→F
@@ -129,18 +146,38 @@ Lbl T2
 Menu("TEMPERATURE","C TO K",T3,"K TO C",T4,"C TO F",T5,"F TO C",T6)
 Lbl T3
 Input "C=",X
+If X<⁻273
+Then
+Disp "ERROR: BELOW ABSOLUTE","ZERO (-273 C)"
+Return
+End
 Disp "K=C+273",X+273
 Return
 Lbl T4
 Input "K=",X
+If X<0
+Then
+Disp "ERROR: KELVIN CANNOT BE <0"
+Return
+End
 Disp "C=K-273",X-273
 Return
 Lbl T5
 Input "C=",X
+If X<⁻273.15
+Then
+Disp "ERROR: BELOW ABSOLUTE","ZERO (-273.15 C)"
+Return
+End
 Disp "F=1.8C+32",1.8X+32
 Return
 Lbl T6
 Input "F=",X
+If X<⁻459.67
+Then
+Disp "ERROR: BELOW ABSOLUTE","ZERO (-459.67 F)"
+Return
+End
 Disp "C=(F-32)/1.8",(X-32)/1.8
 Return
 Lbl Q

@@ -1,14 +1,14 @@
 0→K
-1→P
-While K=0 and P≠0
-inString(Str6,Str9,P)→P
-If P
+1→θ
+While K=0 and θ≠0
+inString(Str6,Str9,θ)→θ
+If θ
 Then
-If fPart((P-1)/W)=0
+If fPart((θ-1)/W)=0
 Then
-(P-1)/W+1→K
+(θ-1)/W+1→K
 Else
-P+1→P
+θ+1→θ
 End
 End
 End

@@ -4,26 +4,56 @@ Pause
 Menu("LIGHT AND ENERGY","E=hv  FIND ENERGY",A,"E=hv  FIND FREQ",B,"c=λv  FIND λ",C,"c=λv  FIND FREQ",D,"E=hc/λ ENERGY FROM λ",E,"λ=hc/E λ FROM ENERGY",F,"QUIT",Q)
 Lbl A
 Input "FREQUENCY (Hz)=",F
+If F≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "E=hv","ENERGY (J)=",6.626ᴇ⁻34*F
 Return
 Lbl B
 Input "ENERGY (J)=",E
+If E≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "v=E/h","FREQUENCY (Hz)=",E/6.626ᴇ⁻34
 Return
 Lbl C
 Input "FREQUENCY (Hz)=",F
+If F≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "λ=c/v","WAVELENGTH (m)=",3ᴇ8/F
 Return
 Lbl D
 Input "WAVELENGTH (m)=",W
+If W≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "v=c/λ","FREQUENCY (Hz)=",3ᴇ8/W
 Return
 Lbl E
 Input "WAVELENGTH (m)=",W
+If W≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "E=hc/λ","ENERGY (J)=",6.626ᴇ⁻34*3ᴇ8/W
 Return
 Lbl F
 Input "ENERGY (J)=",E
+If E≤0
+Then
+Disp "ERROR: MUST BE MORE","THAN 0"
+Return
+End
 Disp "λ=hc/E","WAVELENGTH (m)=",6.626ᴇ⁻34*3ᴇ8/E
 Return
 Lbl Q

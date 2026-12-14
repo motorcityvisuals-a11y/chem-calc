@@ -3,28 +3,53 @@ Menu("D=M/V  SOLVE FOR","DENSITY",1,"MASS",2,"VOLUME",3,"VOLUME BY DISPLACEMENT"
 Lbl 1
 Input "MASS (g)=",M
 Input "VOLUME (cm3)=",V
+If M<0 or V≤0
+Then
+Disp "ERROR: MASS CANNOT BE <0","VOLUME MUST BE >0"
+Return
+End
 Disp "D=M/V","DENSITY (g/cm3)=",M/V
 Return
 Lbl 2
 Input "DENSITY=",D
 Input "VOLUME=",V
+If D≤0 or V<0
+Then
+Disp "ERROR: DENSITY MUST BE >0","VOLUME CANNOT BE <0"
+Return
+End
 Disp "M=D*V","MASS (g)=",D*V
 Return
 Lbl 3
 Input "MASS=",M
 Input "DENSITY=",D
+If M<0 or D≤0
+Then
+Disp "ERROR: MASS CANNOT BE <0","DENSITY MUST BE >0"
+Return
+End
 Disp "V=M/D","VOLUME=",M/D
 Return
 Lbl 4
 Input "START WATER LEVEL=",A
 Input "END WATER LEVEL=",B
+If B<A or A<0
+Then
+Disp "ERROR: END LEVEL MUST BE","AT LEAST THE START LEVEL"
+Return
+End
 Disp "V=END-START","VOLUME (mL=cm3)=",B-A
 Return
 Lbl 5
 Input "LENGTH=",A
 Input "WIDTH=",B
 Input "HEIGHT=",C
-Disp "V=LxWxH","VOLUME=",ABC
+If A≤0 or B≤0 or C≤0
+Then
+Disp "ERROR: SIDES MUST BE >0"
+Return
+End
+Disp "V=LxWxH","VOLUME=",A*B*C
 Return
 Lbl Q
 ClrHome

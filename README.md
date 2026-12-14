@@ -59,4 +59,4 @@ python build.py
 
 ## Testing on a computer
 
-`tools/tibasic.py` runs the TI-BASIC source with TI-84 number rules (14 digits, toString( in Normal Float mode, sub( and expr( errors). `python3 tools/test_snc.py` runs SNC on about 2,100 inputs and checks every answer.
+`tools/tibasic.py` runs the TI-BASIC source with TI-84 number rules (14 digits, toString( in Normal Float mode, sub( and expr( errors). `python3 tools/test_snc.py` runs SNC on about 2,100 inputs and checks every answer. `python3 tools/test_all.py` runs 301 known-answer tests across every program, including bad inputs that must show an ERROR message. `python3 tools/lint.py` checks labels, menus, program calls and screen widths.

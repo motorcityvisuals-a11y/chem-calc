@@ -1,0 +1,66 @@
+0→V
+Str9+"?"→Str9
+""→Str1
+For(I,1,length(Str9)-1)
+sub(Str9,I,1)→Str3
+If Str3="-"
+"⁻"→Str3
+If Str3="E"
+"ᴇ"→Str3
+If Str3≠"," and Str3≠" "
+Str1+Str3→Str1
+End
+If length(Str1)=0
+"?"→Str1
+Str1→Str9
+0→D
+0→T
+0→θ
+For(I,1,length(Str9))
+sub(Str9,I,1)→Str3
+If inString("0123456789",Str3)
+Then
+If not(θ)
+1→T
+Else
+If Str3="."
+Then
+If θ
+1→V
+D+1→D
+Else
+If Str3="⁻"
+Then
+If I>1
+Then
+If sub(Str9,I-1,1)≠"ᴇ"
+1→V
+End
+Else
+If Str3="ᴇ"
+Then
+If θ
+1→V
+1→θ
+Else
+1→V
+End
+End
+End
+End
+End
+If D>1 or not(T)
+1→V
+If sub(Str9,length(Str9),1)="ᴇ" or sub(Str9,length(Str9),1)="⁻"
+1→V
+If not(V)
+Then
+inString(Str9,"ᴇ")→I
+If I
+Then
+If abs(expr(sub(Str9,I+1,length(Str9)-I)))>99
+1→V
+End
+End
+If V
+Disp "ERROR: NOT A NUMBER","USE DIGITS . (-) AND EE"

@@ -3,6 +3,11 @@ Menu("IONIC FORMULA","BY GROUP NUMBERS",A,"BY ION CHARGES",B,"QUIT",Q)
 Lbl A
 Input "METAL GROUP (1,2,13)=",G
 Input "NONMETAL GRP (15-17)=",H
+If max(G={1,2,13})=0 or max(H={15,16,17})=0
+Then
+Disp "ERROR: METAL GROUP 1, 2","OR 13; NONMETAL 15-17"
+Return
+End
 G→P
 If G≥13
 G-10→P
@@ -13,6 +18,11 @@ Input "CATION CHARGE=",P
 Input "ANION CHARGE=",N
 abs(P)→P
 abs(N)→N
+If P=0 or N=0 or fPart(P) or fPart(N)
+Then
+Disp "ERROR: CHARGES MUST BE","WHOLE NUMBERS, NOT 0"
+Return
+End
 Lbl C
 gcd(P,N)→D
 N/D→X
