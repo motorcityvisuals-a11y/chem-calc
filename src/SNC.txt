@@ -1,6 +1,12 @@
 ClrHome
-Disp "SCI NOTATION CONVERTER","TYPE ANY NUMBER, USE","2ND , (EE) FOR x10^"
+Disp "SCI NOTATION CONVERTER","TYPE A NUMBER (COMMAS OK)"
 Input "NUMBER=",Str9
+"0"→Str1
+For(I,1,length(Str9))
+If sub(Str9,I,1)≠","
+Str1+sub(Str9,I,1)→Str1
+End
+sub(Str1,2,length(Str1)-1)→Str9
 expr(Str9)→X
 prgmZSF
 min(S,10)→N
@@ -31,7 +37,7 @@ sub("YOCTOZEPTOATTO FEMTOPICO NANO MICROMILLI     KILO MEGA GIGA TERA PETA EXA  
 If E≥3 and E≤33
 sub("THOUSAND   MILLION    BILLION    TRILLION   QUADRILLIONQUINTILLIONSEXTILLION SEPTILLION OCTILLION  NONILLION  DECILLION  ",11*(E/3-1)+1,11)→Str2
 ClrHome
-Disp "SCI:",Str5,"E: "+Str6,"ENGINEERING:",Str4,"PREFIX: "+Str3,"NAME: "+Str2,"MAGNITUDE: "+toString(G),"SIG FIGS: "+toString(N)
+Disp "ANSWER:",Str5,"E: "+Str6,"ENGINEERING:",Str4,"PREFIX: "+Str3,"NAME: "+Str2,"MAGNITUDE: "+toString(G),"SIG FIGS: "+toString(N)
 Pause
 ClrHome
 Output(1,1,"STANDARD FORM:")
