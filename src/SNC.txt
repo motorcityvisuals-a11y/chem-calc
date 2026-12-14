@@ -1,0 +1,40 @@
+ClrHome
+Disp "SCI NOTATION CONVERTER","TYPE ANY NUMBER, USE","2ND , (EE) FOR x10^"
+Input "NUMBER=",Str9
+expr(Str9)→X
+prgmZSF
+min(S,10)→N
+If N<1
+1→N
+prgmZFMT
+inString(Str5,"x")→P
+sub(Str5,1,P-1)+"ᴇ"+toString(G)→Str6
+3*int(G/3)→E
+G-E+1→K
+""→Str4
+If X<0
+"⁻"→Str4
+If N≤K
+Then
+Str4+Str8→Str4
+For(J,1,K-N)
+Str4+"0"→Str4
+End
+Else
+Str4+sub(Str8,1,K)+"."+sub(Str8,K+1,N-K)→Str4
+End
+Str4+"x10^"+toString(E)→Str4
+"NONE"→Str3
+If abs(E)≤24 and E≠0
+sub("YOCTOZEPTOATTO FEMTOPICO NANO MICROMILLI     KILO MEGA GIGA TERA PETA EXA  ZETTAYOTTA",5*(E/3+8)+1,5)→Str3
+"-"→Str2
+If E≥3 and E≤33
+sub("THOUSAND   MILLION    BILLION    TRILLION   QUADRILLIONQUINTILLIONSEXTILLION SEPTILLION OCTILLION  NONILLION  DECILLION  ",11*(E/3-1)+1,11)→Str2
+ClrHome
+Disp "SCI:",Str5,"E: "+Str6,"ENGINEERING:",Str4,"PREFIX: "+Str3,"NAME: "+Str2,"MAGNITUDE: "+toString(G),"SIG FIGS: "+toString(N)
+Pause
+ClrHome
+Output(1,1,"STANDARD FORM:")
+Output(2,1,Str7)
+Pause
+Return
