@@ -424,6 +424,7 @@ def load_sources():
             for k, v in fill.items():
                 t = t.replace(k, v)
             src[fn[:-4]] = t
+    src = g["inline_helpers"](src)
     return src, g
 
 

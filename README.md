@@ -6,7 +6,7 @@ All programs are written in TI-BASIC. Every TI-84 Plus CE can run TI-BASIC witho
 
 ## Install (TI Connect CE)
 
-1. Download the files in the [`build`](build) folder. You need all of them, including the helper files that start with Z, which other programs use.
+1. Download the files in the [`build`](build) folder. Every program works on its own: send only the ones you want. CHEMCALC is just a menu, so it needs the programs it opens.
 2. Plug the calculator into your computer and open **TI Connect CE**.
 3. Open **Calculator Explorer**, then drag every `.8xp` file onto the calculator (or use **Actions → Send to Calculators**).
 4. On the calculator, press **PRGM** and you'll see the programs listed.
@@ -47,7 +47,6 @@ The easiest way in is **CHEMCALC**: a menu that opens every other program.
 | **NAMER** | Ch 8 naming | Turns a formula into its name. Type the formula in two parts, in capitals: the first element or ion and its subscript, then the second element or ion and its subscript. PbO2 is `PB`, 1, then `O`, 2 → LEAD(IV) OXIDE. Co(NO3)2 is `CO`, 1, then `NO3`, 2 → COBALT(II) NITRATE. NH4Cl is `NH4`, 1, then `CL`, 1. HNO2 is `H`, 1, then `NO2`, 1 → NITROUS ACID. For a single element like O2, type `O`, 2, then `0` for the second part. It handles ionic compounds (with Roman numerals for transition metals, Sn and Pb), covalent compounds with prefixes, acids, and 50+ polyatomic ions: NH4, H3O, OH, NO3, NO2, CO3, HCO3, SO4, HSO4, SO3, HSO3, S2O3, PO4, HPO4, H2PO4, PO3, AsO4, CN, SCN, OCN, the ClO/BrO/IO families, C2H3O2, C2O4, MnO4, CrO4, Cr2O7, SiO3, BO3, O2 (peroxide) and N3. It also names NH3 as ammonia, CH4 as methane and H2O as water. It covers all 118 elements. |
 | **MOLES** | Moles and molar mass | **Molar mass + % composition**: type each element and its total number of atoms, then 0 to finish. Ca(NO3)2 = `CA` 1, `N` 2, `O` 6 → 164.1 g/mol, with the % of each element. **Grams/moles/particles**: converts between grams, moles, particles (6.022×10²³) and liters of gas at STP. **Empirical formula**: type each element and its grams or percent. 40.0% C, 6.7% H, 53.3% O → CH2O. **Molecular formula**: from the empirical formula mass and the molar mass, it gives the number to multiply every subscript by. |
 | **CHEMNOTE** | Every topic | Notes from the review sheet, one menu option per chapter. Press **ENTER** to go to the next page. |
-| ZSF, ZSYM, ZFIND, ZTRIM, ZANION, ZFMT | (helpers) | Don't run these yourself. The other programs need them. |
 
 ## Rebuilding from source
 

@@ -134,11 +134,44 @@ def notes_program():
     lines += ["Lbl Q", "ClrHome"]
     return "\n".join(lines)
 
+HELPERS = {"ZNUM", "ZSF", "ZFMT", "ZSYM", "ZFIND", "ZTRIM", "ZANION", "ZIN"}
+
+
+def inline_helpers(sources):
+    """Copy helper programs into every program that calls them, so each
+    program file works on its own. A helper's Return becomes a Goto to a
+    label placed right after the copied code."""
+    import itertools
+    names = iter("θ" + c for c in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    def expand(name, code, inline_progs):
+        out = []
+        for line in code.split("\n"):
+            callee = line[4:] if line.startswith("prgm") else None
+            if callee in inline_progs:
+                body = expand(callee, sources[callee].rstrip("\n"), inline_progs)
+                if "Return" in body.split("\n"):
+                    lbl = next(names)
+                    body = "\n".join(f"Goto {lbl}" if l == "Return" else l for l in body.split("\n"))
+                    body += f"\nLbl {lbl}"
+                out.append(body)
+            else:
+                out.append(line)
+        return "\n".join(out)
+    result = {}
+    for name, code in sources.items():
+        names = iter("θ" + c for c in "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+        inline_progs = HELPERS | ({"BALANCE"} if name == "CAVE" else set())
+        result[name] = code if name in HELPERS else expand(name, code, inline_progs)
+        assert name in HELPERS or not any(l in inline_progs for l in re.findall(r"prgm(\w+)", result[name])), name
+    return result
+
+
 out = ROOT / "build"
 out.mkdir(exist_ok=True)
 sources = {p.stem: p.read_text() for p in sorted((ROOT / "src").glob("*.txt"))}
 sources["CHEMNOTE"] = notes_program()
-for name, code in sources.items():
+sources = inline_helpers(sources)
+for name, code in ((n, c) for n, c in sources.items() if n not in HELPERS):
     for k, v in FILL.items():
         code = code.replace(k, v)
     code = code.rstrip("\n")

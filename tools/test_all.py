@@ -10,7 +10,10 @@ import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from tibasic import run, load_sources, TIError, NeedInput
 
-SRC, _ = load_sources()
+SRC, _G = load_sources()
+# Each program must work alone on the calculator: test with only that
+# program loaded (CHEMCALC gets the others, since it launches them).
+ALONE = {k: v for k, v in SRC.items() if k not in _G["HELPERS"]}
 
 T = []
 
@@ -411,7 +414,8 @@ def _dummy(): pass
 def check(prog, keys, want):
     keys = [str(k) for k in keys]
     try:
-        r = run(prog, keys, SRC)
+        srcs = ALONE if prog == "CHEMCALC" else {prog: SRC[prog]}
+        r = run(prog, keys, srcs)
     except TIError as e:
         return f"CRASH {e}", None
     except NeedInput as e:

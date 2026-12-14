@@ -2,8 +2,7 @@ If X=0
 Then
 "0"→Str7
 "0"→Str5
-Return
-End
+Else
 int(log(abs(X)))→G
 round(abs(X)/10^(G-N+1),0)→F
 If F≥10^N
@@ -47,3 +46,4 @@ Str5+"."+sub(Str8,2,N-1)→Str5
 If X<0
 "⁻"+Str5→Str5
 Str5+"x10^"+toString(G)→Str5
+End

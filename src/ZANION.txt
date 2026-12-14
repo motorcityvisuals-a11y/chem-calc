@@ -8,10 +8,10 @@ prgmZFIND
 If K=0
 Then
 Disp "UNKNOWN ANION"
-Return
-End
+Else
 sub("{ADISP}",6K-5,6)→Str8
 prgmZTRIM
 Str8→Str4
 {ACHG}→L₆
 L₆(K)→N
+End
