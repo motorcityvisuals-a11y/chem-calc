@@ -4,12 +4,83 @@ ClrHome
 Disp "FROM SCI NOTATION","EX: 5.23 THEN 7"
 Input "NUMBER=",Str9
 Input "x10^",E
-prgmZSF
+Str9→Str8
+If sub(Str8,1,1)="⁻" or sub(Str8,1,1)="-"
+sub(Str8,2,length(Str8)-1)→Str8
+inString(Str8,"ᴇ")→P
+If P
+sub(Str8,1,P-1)→Str8
+inString(Str8,".")→P
+0→D
+If P
+length(Str8)-P→D
+""→Str7
+For(I,1,length(Str8))
+If sub(Str8,I,1)≠"."
+Str7+sub(Str8,I,1)→Str7
+End
+While length(Str7)>1 and sub(Str7,1,1)="0"
+sub(Str7,2,length(Str7)-1)→Str7
+End
+If not(P)
+Then
+While length(Str7)>1 and sub(Str7,length(Str7),1)="0"
+sub(Str7,1,length(Str7)-1)→Str7
+End
+End
+length(Str7)→S
 min(S,10)→N
 If N<1
 1→N
 expr(Str9)*10^E→X
-prgmZFMT
+If X=0
+Then
+"0"→Str7
+"0"→Str5
+"0"→Str8
+0→G
+End
+If X≠0
+Then
+int(log(abs(X)))→G
+round(abs(X)/10^(G-N+1),0)→F
+If F≥10^N
+Then
+F/10→F
+G+1→G
+End
+toString(F)→Str8
+G+1→H
+""→Str7
+If X<0
+"⁻"→Str7
+If H≤0
+Then
+Str7+"0."→Str7
+For(J,1,⁻H)
+Str7+"0"→Str7
+End
+Str7+Str8→Str7
+Else
+If N≤H
+Then
+Str7+Str8→Str7
+For(J,1,H-N)
+Str7+"0"→Str7
+End
+If N=H and sub(Str8,N,1)="0"
+Str7+"."→Str7
+Else
+Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
+End
+End
+sub(Str8,1,1)→Str5
+If N>1
+Str5+"."+sub(Str8,2,N-1)→Str5
+If X<0
+"⁻"+Str5→Str5
+Str5+"x10^"+toString(G)→Str5
+End
 ClrHome
 Output(1,1,"ANSWER:")
 Output(2,1,Str7)
@@ -26,11 +97,82 @@ Str1+sub(Str9,I,1)→Str1
 End
 sub(Str1,2,length(Str1)-1)→Str9
 expr(Str9)→X
-prgmZSF
+Str9→Str8
+If sub(Str8,1,1)="⁻" or sub(Str8,1,1)="-"
+sub(Str8,2,length(Str8)-1)→Str8
+inString(Str8,"ᴇ")→P
+If P
+sub(Str8,1,P-1)→Str8
+inString(Str8,".")→P
+0→D
+If P
+length(Str8)-P→D
+""→Str7
+For(I,1,length(Str8))
+If sub(Str8,I,1)≠"."
+Str7+sub(Str8,I,1)→Str7
+End
+While length(Str7)>1 and sub(Str7,1,1)="0"
+sub(Str7,2,length(Str7)-1)→Str7
+End
+If not(P)
+Then
+While length(Str7)>1 and sub(Str7,length(Str7),1)="0"
+sub(Str7,1,length(Str7)-1)→Str7
+End
+End
+length(Str7)→S
 min(S,10)→N
 If N<1
 1→N
-prgmZFMT
+If X=0
+Then
+"0"→Str7
+"0"→Str5
+"0"→Str8
+0→G
+End
+If X≠0
+Then
+int(log(abs(X)))→G
+round(abs(X)/10^(G-N+1),0)→F
+If F≥10^N
+Then
+F/10→F
+G+1→G
+End
+toString(F)→Str8
+G+1→H
+""→Str7
+If X<0
+"⁻"→Str7
+If H≤0
+Then
+Str7+"0."→Str7
+For(J,1,⁻H)
+Str7+"0"→Str7
+End
+Str7+Str8→Str7
+Else
+If N≤H
+Then
+Str7+Str8→Str7
+For(J,1,H-N)
+Str7+"0"→Str7
+End
+If N=H and sub(Str8,N,1)="0"
+Str7+"."→Str7
+Else
+Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
+End
+End
+sub(Str8,1,1)→Str5
+If N>1
+Str5+"."+sub(Str8,2,N-1)→Str5
+If X<0
+"⁻"+Str5→Str5
+Str5+"x10^"+toString(G)→Str5
+End
 inString(Str5,"x")→P
 sub(Str5,1,P-1)+"ᴇ"+toString(G)→Str6
 3*int(G/3)→E
