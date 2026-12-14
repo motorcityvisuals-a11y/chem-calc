@@ -1,0 +1,286 @@
+Normal
+Float
+"{SYM}"→Str0
+Lbl M
+ClrHome
+Menu("CAVEMAN TUTOR","REACTIONS",R,"ION CHARGES",I,"P+ N E- MASS #",P,"DENSITY D=M/V",D,"ENERGY E=hv",E,"WAVELENGTH c=vλ",W,"QUIT",Q)
+Lbl PM
+Pause 
+Goto M
+Lbl BG
+Disp "ERROR: ANSWER TOO BIG","OR TOO SMALL FOR TI-84."
+Goto PM
+Lbl R
+Menu("REACTIONS","PARTS OF EQUATION",R1,"BIG # VS SMALL #",R2,"PHASES s l g aq",R3,"DIATOMIC 7",R4,"CONSERVATION MASS",R5,"BALANCE + COUNT",R6,"BACK",M)
+Lbl R1
+ClrHome
+Disp "2H2 + O2 MAKES 2H2O","LEFT = REACTANTS","(STUFF YOU START WITH)","RIGHT = PRODUCTS","(STUFF YOU MAKE)","ARROW MEANS MAKES","+ MEANS AND"
+Goto PM
+Lbl R2
+ClrHome
+Disp "BIG # IN FRONT =","COEFFICIENT = HOW MANY","SMALL # AFTER =","SUBSCRIPT = ATOMS IN ONE","2H2O = 2 WATERS","EACH: 2 H AND 1 O","BALANCE: CHANGE BIG #","NEVER CHANGE SMALL #"
+Pause 
+Input "BIG # (COEFFICIENT)=",K
+Input "SMALL # (SUBSCRIPT)=",L
+If K<1 or L<1 or fPart(K) or fPart(L)
+Then
+Disp "ERROR: NO HALF ATOMS.","USE WHOLE NUMBERS 1+."
+Goto PM
+End
+Disp "ATOMS = BIG x SMALL","= "+toString(K)+" x "+toString(L)+" = "+toString(KL)
+Goto PM
+Lbl R3
+ClrHome
+Disp "(s) = SOLID","(l) = LIQUID","(g) = GAS","(aq) = MIXED IN WATER","EX: NaCl(aq) =","SALT MIXED IN WATER"
+Goto PM
+Lbl R4
+ClrHome
+Disp "ALONE THEY GO IN PAIRS:","H2 N2 O2 F2","Cl2 Br2 I2","TRICK: HONClBrIF"
+Input "CHECK ONE (CAPS):",Str9
+If inString(" H N O F CL BR I "," "+Str9+" ")
+Then
+Disp "YES. ALONE WRITE "+Str9+"2"
+Else
+Disp "NO. "+Str9+" NOT IN PAIRS"
+End
+Goto PM
+Lbl R5
+ClrHome
+Disp "ATOMS NOT MADE.","ATOMS NOT LOST.","JUST MOVED AROUND.","MASS IN = MASS OUT","EX: 4 g H2 + 32 g O2","= 36 g H2O","SO: SAME ATOMS","EACH SIDE"
+Goto PM
+Lbl R6
+{0}→L₁
+0→C
+prgmBALANCE
+If C=0
+Goto PM
+If dim(L₁)≠C
+Goto PM
+If min(L₁)≤0 or max(fPart(L₁))
+Goto PM
+Pause 
+ClrHome
+Disp "COUNT ATOMS EACH SIDE","BIG # x SMALL #, ADD UP"
+For(I,1,R)
+0→P
+0→Q
+For(J,1,C)
+L₁(J)[A](I,J)→X
+If J≤A
+Then
+P+X→P
+Else
+Q-X→Q
+End
+End
+Disp "EL "+toString(I)+": LEFT "+toString(P)+" RIGHT "+toString(Q)
+End
+Disp "SAME EACH SIDE =","BALANCED"
+Goto PM
+Lbl I
+ClrHome
+Input "GROUP # (0=SYMBOL)=",G
+If G=0
+Then
+Input "SYMBOL (CAPS):",Str9
+prgmZSYM
+If Z=0
+Then
+Disp "ERROR: NO SUCH ELEMENT.","CHECK SPELLING."
+Goto PM
+End
+{GROUPS}→L₄
+L₄(Z)→G
+If G=0
+Then
+Disp "F-BLOCK METAL.","CHARGE CHANGES.","OFTEN +3."
+Goto PM
+End
+Disp sub(Str0,2Z-1,2)+" IS GROUP "+toString(G)
+End
+If G<1 or G>18 or fPart(G)
+Then
+Disp "ERROR: GROUPS GO 1 TO 18.","WHOLE NUMBERS ONLY."
+Goto PM
+End
+Disp "METAL LOSES e- = +","NONMETAL GAINS e- = -"
+If G=1
+Disp "GROUP 1 = +1","LOSES 1 e-","EX: Na BECOMES Na+"
+If G=2
+Disp "GROUP 2 = +2","LOSES 2 e-","EX: Mg BECOMES Mg2+"
+If G=13
+Disp "GROUP 13 = +3","LOSES 3 e-","EX: Al BECOMES Al3+"
+If G=14
+Disp "GROUP 14 = +4 OR -4","USUALLY SHARES e-"
+If G=15
+Disp "GROUP 15 = -3","GAINS 3 e-","EX: N BECOMES N3-"
+If G=16
+Disp "GROUP 16 = -2","GAINS 2 e-","EX: O BECOMES O2-"
+If G=17
+Disp "GROUP 17 = -1","GAINS 1 e-","EX: Cl BECOMES Cl-"
+If G=18
+Disp "GROUP 18 = 0","NOBLE GAS. ALREADY FULL.","NO ION."
+If G≥3 and G≤12
+Disp "TRANSITION METAL.","CHARGE CHANGES.","READ ROMAN NUMERAL:","IRON(III) = +3"
+Goto PM
+Lbl P
+ClrHome
+Input "ATOMIC # (0=SYMBOL)=",Z
+If Z=0
+Then
+Input "SYMBOL (CAPS):",Str9
+prgmZSYM
+End
+If Z<1 or Z>118 or fPart(Z)
+Then
+Disp "ERROR: NO SUCH ELEMENT.","ATOMIC # IS A WHOLE","NUMBER 1 TO 118."
+Goto PM
+End
+Input "MASS # (0=TABLE)=",A
+If A=0
+Then
+{MASS}→L₅
+round(L₅(Z),0)→A
+Disp "MASS # = ATOMIC MASS","ROUNDED = "+toString(A)
+End
+Input "CHARGE (0=NONE)=",C
+If fPart(A) or fPart(C)
+Then
+Disp "ERROR: NO HALF ATOMS.","USE WHOLE NUMBERS."
+Goto PM
+End
+If A<Z
+Then
+Disp "ERROR: MASS # TOO SMALL.","MASS # = P + N,","SO NOT LESS THAN","PROTONS ("+toString(Z)+")."
+Goto PM
+End
+If Z-C<0
+Then
+Disp "ERROR: CHARGE TOO BIG.","CANNOT LOSE MORE e-","THAN IT HAS."
+Goto PM
+End
+ClrHome
+Disp "ELEMENT: "+sub(Str0,2Z-1,2),"PROTONS = ATOMIC #","PROTONS = "+toString(Z),"NEUTRONS = MASS # - P","= "+toString(A)+" - "+toString(Z)+" = "+toString(A-Z)
+Pause 
+Disp "ELECTRONS = P - CHARGE","= "+toString(Z)+" - ("+toString(C)+") = "+toString(Z-C)
+If C>0
+Disp "+ ION: LOST "+toString(C)+" e-"
+If C<0
+Disp "- ION: GAINED "+toString(abs(C))+" e-"
+If C=0
+Disp "NO CHARGE: e- = P"
+Disp "MASS # = P + N","= "+toString(Z)+" + "+toString(A-Z)+" = "+toString(A)
+Goto PM
+Lbl D
+Menu("DENSITY D=M/V","FIND DENSITY",D1,"FIND MASS",D2,"FIND VOLUME",D3,"BACK",M)
+Lbl D1
+ClrHome
+Disp "DENSITY = HOW PACKED","D = MASS / VOLUME"
+Input "MASS (g)=",Str9
+prgmZIN
+If V
+Goto PM
+X→M
+S→B
+Str9→Str2
+Input "VOLUME (mL)=",Str9
+prgmZIN
+If V
+Goto PM
+If abs(log(M)-log(X))≥99
+Goto BG
+M/X→U
+X→W
+Str9→Str4
+min(B,S)→N
+" g/mL"→Str6
+U→X
+ClrHome
+Disp "MASS / VOLUME = DENSITY","DIVIDE "+Str2,"BY "+Str4
+Goto DA
+Lbl D2
+ClrHome
+Disp "DENSITY x VOLUME = MASS"
+Input "DENSITY (g/mL)=",Str9
+prgmZIN
+If V
+Goto PM
+X→U
+S→B
+Str9→Str2
+Input "VOLUME (mL)=",Str9
+prgmZIN
+If V
+Goto PM
+If abs(log(U)+log(X))≥99
+Goto BG
+Str9→Str4
+min(B,S)→N
+" GRAMS"→Str6
+UX→X
+ClrHome
+Disp "DENSITY x VOLUME = MASS","MULTIPLY "+Str2,"BY "+Str4
+Goto DA
+Lbl D3
+ClrHome
+Disp "MASS / DENSITY = VOLUME"
+Input "MASS (g)=",Str9
+prgmZIN
+If V
+Goto PM
+X→M
+S→B
+Str9→Str2
+Input "DENSITY (g/mL)=",Str9
+prgmZIN
+If V
+Goto PM
+If abs(log(M)-log(X))≥99
+Goto BG
+Str9→Str4
+min(B,S)→N
+" mL"→Str6
+M/X→X
+ClrHome
+Disp "MASS / DENSITY = VOLUME","DIVIDE "+Str2,"BY "+Str4
+Lbl DA
+Disp "CALCULATOR SAYS:",X,"KEEP FEWEST SIG FIGS: "+toString(N)
+prgmZFMT
+Disp "ANSWER:",Str7+Str6
+Goto PM
+Lbl E
+ClrHome
+Disp "ENERGY = h x FREQUENCY","E = hv","h = 6.626x10^-34 J*s"
+Input "FREQUENCY (Hz)=",Str9
+prgmZIN
+If V
+Goto PM
+If log(X)-34<⁻99
+Goto BG
+Str9→Str2
+min(4,S)→N
+6.626ᴇ⁻34X→X
+ClrHome
+Disp "E = h x v","MULTIPLY 6.626x10^-34","BY "+Str2,"CALCULATOR SAYS:",X,"h HAS 4 SIG FIGS","KEEP "+toString(N)+" SIG FIGS"
+prgmZFMT
+Disp "ANSWER:",Str5+" J"
+Goto PM
+Lbl W
+ClrHome
+Disp "c = v x WAVELENGTH","SO WAVELENGTH = c / v","c = 3.00x10^8 m/s"
+Input "FREQUENCY (Hz)=",Str9
+prgmZIN
+If V
+Goto PM
+If log(X)<⁻90
+Goto BG
+Str9→Str2
+min(3,S)→N
+3ᴇ8/X→X
+ClrHome
+Disp "WAVELENGTH = c / v","DIVIDE 3.00x10^8","BY "+Str2,"CALCULATOR SAYS:",X,"c HAS 3 SIG FIGS","KEEP "+toString(N)+" SIG FIGS"
+prgmZFMT
+Disp "ANSWER:",Str5+" m"
+Goto PM
+Lbl Q
+ClrHome

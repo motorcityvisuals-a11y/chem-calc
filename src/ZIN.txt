@@ -1,0 +1,10 @@
+prgmZNUM
+If V
+Return
+prgmZSF
+expr(Str9)→X
+If X≤0
+Then
+1→V
+Disp "ERROR: MUST BE MORE","THAN 0. NO ZERO, NO","MINUS AMOUNTS."
+End

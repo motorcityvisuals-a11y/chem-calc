@@ -346,8 +346,63 @@ tu([1, "0", "2", "2", "1", "1"], "=1000")
 
 # ---------- CHEMCALC launcher ----------
 t("CHEMCALC", [1, 1, "10", "2", 9], "=5")
-t("CHEMCALC", [8, 3, 1, "NI", 8], "ATOMIC MASS: 58.69")
+t("CHEMCALC", [8, 3, 1, "NI", 9], "ATOMIC MASS: 58.69")
 t("CHEMCALC", [9], "")
+t("CHEMCALC", [8, 6, 4, 2, "2.70", "5.37", 7, 9], "=14.5 GRAMS")
+
+
+# ---------- CAVE (caveman tutor) ----------
+def cv(keys, *want):
+    t("CAVE", keys + [7], *want)
+
+
+cv([4, 2, "2.70", "5.37"], "MULTIPLY 2.70", "BY 5.37", "=14.499", "=14.5 GRAMS")
+cv([4, 1, "10.0", "2.00"], "=5.00 g/mL")
+cv([4, 1, "54", "20.0"], "=2.7 g/mL")
+cv([4, 3, "54.0", "2.70"], "=20.0 mL")
+cv([4, 1, "1,000", "4"], "=300 g/mL")
+cv([4, 1, "10", "0"], "ERROR")
+cv([4, 2, "-2"], "ERROR")
+cv([4, 3, "abc"], "ERROR")
+cv([4, 4])
+cv([5, "5.00E14"], "=3.31x10^⁻19 J")
+cv([5, "5.0ᴇ14"], "=3.3x10^⁻19 J")
+cv([5, "6.00E14"], "=3.98x10^⁻19 J")
+cv([5, "6.000E14"], "=3.976x10^⁻19 J")
+cv([5, "0"], "ERROR")
+cv([5, "1E-80"], "ERROR")
+cv([6, "5.00E14"], "=6.00x10^⁻7 m")
+cv([6, "6.0E14"], "=5.0x10^⁻7 m")
+cv([6, "1.00E8"], "=3.00x10^0 m")
+cv([6, "-5"], "ERROR")
+cv([6, "1E-95"], "ERROR")
+cv([3, "6", "14", "0"], "PROTONS = 6", "== 14 - 6 = 8", "== 6 - (0) = 6", "NO CHARGE: e- = P")
+cv([3, "0", "CL", "35", "⁻1"], "PROTONS = 17", "== 35 - 17 = 18", "== 17 - (⁻1) = 18", "- ION: GAINED 1 e-")
+cv([3, "0", "FE", "0", "3"], "ROUNDED = 56", "== 26 - (3) = 23", "+ ION: LOST 3 e-", "== 26 + 30 = 56")
+cv([3, "8", "5", "0"], "ERROR")
+cv([3, "3", "7", "4"], "ERROR")
+cv([3, "6", "12.5", "0"], "ERROR")
+cv([3, "0", "QQ"], "ERROR")
+cv([3, "200"], "ERROR")
+for g, w in [("1", "+1"), ("2", "+2"), ("13", "+3"), ("15", "-3"), ("16", "-2"), ("17", "-1"), ("18", "= 0")]:
+    cv([2, g], "GROUP " + g + " " + ("= " + w if not w.startswith("=") else w))
+cv([2, "0", "MG"], "IS GROUP 2", "GROUP 2 = +2")
+cv([2, "0", "S"], "GROUP 16 = -2")
+cv([2, "8"], "TRANSITION METAL.")
+cv([2, "19"], "ERROR")
+cv([2, "0", "QQ"], "ERROR")
+cv([1, 1], "LEFT = REACTANTS", "RIGHT = PRODUCTS")
+cv([1, 3], "=(g) = GAS", "=(aq) = MIXED IN WATER")
+cv([1, 4, "CL"], "YES. ALONE WRITE CL2")
+cv([1, 4, "NA"], "NO. NA NOT IN PAIRS")
+cv([1, 5], "MASS IN = MASS OUT")
+cv([1, 2, "2", "3"], "== 2 x 3 = 6")
+cv([1, 2, "0", "3"], "ERROR")
+cv([1, 6, "2", "2", "1", "2", "0", "0", "2", "2", "1", 7],
+  "REACTANT 1: 2", "REACTANT 2: 1", "PRODUCT 1: 2", "EL 1: LEFT 4 RIGHT 4", "EL 2: LEFT 2 RIGHT 2")
+cv([1, 6, "2", "2", "1", "1", "0", "0", "2", "2", "3", 7], "REACTANT 1: 4", "EL 2: LEFT 6 RIGHT 6")
+cv([1, 6, "2", "1", "1", "1", "0", "0", "1", 7], "CANNOT BALANCE")
+cv([1, 6, "0", "1", "1", 7], "ERROR")
 
 
 def _dummy(): pass
