@@ -1,5 +1,23 @@
+Menu("SCI NOTATION","TO SCI NOTATION",A,"FROM SCI NOTATION",B,"QUIT",Q)
+Lbl B
 ClrHome
-Disp "SCI NOTATION CONVERTER","TYPE A NUMBER (COMMAS OK)"
+Disp "FROM SCI NOTATION","EX: 5.23 THEN 7"
+Input "NUMBER=",Str9
+Input "x10^",E
+prgmZSF
+min(S,10)→N
+If N<1
+1→N
+expr(Str9)*10^E→X
+prgmZFMT
+ClrHome
+Output(1,1,"ANSWER:")
+Output(2,1,Str7)
+Pause 
+Return
+Lbl A
+ClrHome
+Disp "TO SCI NOTATION","TYPE A NUMBER (COMMAS OK)"
 Input "NUMBER=",Str9
 "0"→Str1
 For(I,1,length(Str9))
@@ -44,3 +62,5 @@ Output(1,1,"STANDARD FORM:")
 Output(2,1,Str7)
 Pause
 Return
+Lbl Q
+ClrHome
