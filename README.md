@@ -56,3 +56,7 @@ The source for each program is a text file in `src/`. The notes are in `notes.tx
 pip install tivars
 python build.py
 ```
+
+## Testing on a computer
+
+`tools/tibasic.py` runs the TI-BASIC source with TI-84 number rules (14 digits, toString( in Normal Float mode, sub( and expr( errors). `python3 tools/test_snc.py` runs SNC on about 2,100 inputs and checks every answer.

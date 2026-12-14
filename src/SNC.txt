@@ -1,19 +1,130 @@
+Normal
+Float
 Menu("SCI NOTATION","TO SCI NOTATION",A,"FROM SCI NOTATION",B,"QUIT",Q)
+Lbl A
+1→M
+ClrHome
+Disp "TO SCI NOTATION","TYPE A NUMBER (COMMAS OK)"
+Input "NUMBER=",Str9
+"0"→Str2
+Goto C
 Lbl B
+2→M
 ClrHome
 Disp "FROM SCI NOTATION","EX: 5.23 THEN 7"
 Input "NUMBER=",Str9
-Input "x10^",E
-Str9→Str8
-If sub(Str8,1,1)="⁻" or sub(Str8,1,1)="-"
-sub(Str8,2,length(Str8)-1)→Str8
-inString(Str8,"ᴇ")→P
-If P
-sub(Str8,1,P-1)→Str8
-inString(Str8,".")→P
+Input "x10^",Str2
+Lbl C
+0→V
+Str2+"?"→Str2
+""→Str1
+For(I,1,length(Str2)-1)
+sub(Str2,I,1)→Str3
+If Str3="-"
+"⁻"→Str3
+If Str3≠"," and Str3≠" "
+Str1+Str3→Str1
+If not(inString("0123456789⁻,- ",Str3)) or (Str3="⁻" and I>1)
+1→V
+End
+If length(Str1)=0 or Str1="⁻" or length(Str1)>3
+1→V
+If V
+"0"→Str1
+Str1→Str2
+Str9+"?"→Str9
+""→Str1
+For(I,1,length(Str9)-1)
+sub(Str9,I,1)→Str3
+If Str3="-"
+"⁻"→Str3
+If Str3="E"
+"ᴇ"→Str3
+If Str3≠"," and Str3≠" "
+Str1+Str3→Str1
+End
+If length(Str1)=0
+"?"→Str1
+Str1→Str9
+inString(Str9,"*")→I
+If I
+Then
+If sub(Str9+"    ",I,4)="*10^" and not(inString(Str9,"ᴇ"))
+Then
+sub(Str9,1,I-1)+"ᴇ"+sub(Str9+"?",I+4,length(Str9)-I-2)→Str9
+If sub(Str9,length(Str9),1)="?"
+sub(Str9,1,length(Str9)-1)→Str9
+Else
+1→V
+End
+End
 0→D
-If P
-length(Str8)-P→D
+0→T
+0→Z
+For(I,1,length(Str9))
+sub(Str9,I,1)→Str3
+If inString("0123456789",Str3)
+Then
+If not(Z)
+1→T
+Else
+If Str3="."
+Then
+If Z
+1→V
+D+1→D
+Else
+If Str3="⁻"
+Then
+If I>1
+Then
+If sub(Str9,I-1,1)≠"ᴇ"
+1→V
+End
+Else
+If Str3="ᴇ"
+Then
+If Z
+1→V
+1→Z
+Else
+1→V
+End
+End
+End
+End
+End
+If D>1 or not(T)
+1→V
+If sub(Str9,length(Str9),1)="ᴇ" or sub(Str9,length(Str9),1)="⁻"
+1→V
+If V
+Then
+ClrHome
+Disp "NOT A NUMBER I CAN","READ. USE DIGITS, A","DECIMAL POINT, (-) AND","2ND , FOR EE"
+Pause 
+Return
+End
+expr(Str2)→E
+inString(Str9+"ᴇ","ᴇ")→P
+sub(Str9+"ᴇ",1,P-1)→Str8
+0→W
+If P<length(Str9)
+expr(sub(Str9,P+1,length(Str9)-P))→W
+If abs(W)>99
+Then
+ClrHome
+Disp "POWER MUST BE FROM","-99 TO 99"
+Pause 
+Return
+End
+""→Str0
+If sub(Str8,1,1)="⁻"
+Then
+"⁻"→Str0
+sub(Str8,2,length(Str8)-1)→Str8
+End
+inString(Str8,".")→P
 ""→Str7
 For(I,1,length(Str8))
 If sub(Str8,I,1)≠"."
@@ -30,30 +141,37 @@ End
 End
 length(Str7)→S
 min(S,10)→N
-If N<1
-1→N
-expr(Str9)*10^E→X
+expr(Str8)→X
 If X=0
 Then
-"0"→Str7
-"0"→Str5
-"0"→Str8
-0→G
+ClrHome
+Disp "ANSWER:","0","ZERO HAS NO SCIENTIFIC","NOTATION POWER"
+Pause 
+Return
 End
-If X≠0
-Then
-int(log(abs(X)))→G
-round(abs(X)/10^(G-N+1),0)→F
+int(log(X))→H
+round(X/10^(H-N+1),0)→F
 If F≥10^N
 Then
-F/10→F
-G+1→G
+H+1→H
+round(X/10^(H-N+1),0)→F
+End
+If F<10^(N-1)
+Then
+H-1→H
+round(X/10^(H-N+1),0)→F
+End
+H+W+E→G
+If G>99 or G<⁻99
+Then
+ClrHome
+Disp "TOO BIG OR TOO SMALL","FOR THE TI-84","(LIMIT IS 10^99)"
+Pause 
+Return
 End
 toString(F)→Str8
 G+1→H
-""→Str7
-If X<0
-"⁻"→Str7
+Str0→Str7
 If H≤0
 Then
 Str7+"0."→Str7
@@ -74,112 +192,23 @@ Else
 Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
 End
 End
-sub(Str8,1,1)→Str5
+Str0+sub(Str8,1,1)→Str5
 If N>1
 Str5+"."+sub(Str8,2,N-1)→Str5
-If X<0
-"⁻"+Str5→Str5
+Str5→Str6
 Str5+"x10^"+toString(G)→Str5
-End
+Str6+"ᴇ"+toString(G)→Str6
+If M=2
+Then
 ClrHome
 Output(1,1,"ANSWER:")
 Output(2,1,Str7)
 Pause 
 Return
-Lbl A
-ClrHome
-Disp "TO SCI NOTATION","TYPE A NUMBER (COMMAS OK)"
-Input "NUMBER=",Str9
-"0"→Str1
-For(I,1,length(Str9))
-If sub(Str9,I,1)≠","
-Str1+sub(Str9,I,1)→Str1
 End
-sub(Str1,2,length(Str1)-1)→Str9
-expr(Str9)→X
-Str9→Str8
-If sub(Str8,1,1)="⁻" or sub(Str8,1,1)="-"
-sub(Str8,2,length(Str8)-1)→Str8
-inString(Str8,"ᴇ")→P
-If P
-sub(Str8,1,P-1)→Str8
-inString(Str8,".")→P
-0→D
-If P
-length(Str8)-P→D
-""→Str7
-For(I,1,length(Str8))
-If sub(Str8,I,1)≠"."
-Str7+sub(Str8,I,1)→Str7
-End
-While length(Str7)>1 and sub(Str7,1,1)="0"
-sub(Str7,2,length(Str7)-1)→Str7
-End
-If not(P)
-Then
-While length(Str7)>1 and sub(Str7,length(Str7),1)="0"
-sub(Str7,1,length(Str7)-1)→Str7
-End
-End
-length(Str7)→S
-min(S,10)→N
-If N<1
-1→N
-If X=0
-Then
-"0"→Str7
-"0"→Str5
-"0"→Str8
-0→G
-End
-If X≠0
-Then
-int(log(abs(X)))→G
-round(abs(X)/10^(G-N+1),0)→F
-If F≥10^N
-Then
-F/10→F
-G+1→G
-End
-toString(F)→Str8
-G+1→H
-""→Str7
-If X<0
-"⁻"→Str7
-If H≤0
-Then
-Str7+"0."→Str7
-For(J,1,⁻H)
-Str7+"0"→Str7
-End
-Str7+Str8→Str7
-Else
-If N≤H
-Then
-Str7+Str8→Str7
-For(J,1,H-N)
-Str7+"0"→Str7
-End
-If N=H and sub(Str8,N,1)="0"
-Str7+"."→Str7
-Else
-Str7+sub(Str8,1,H)+"."+sub(Str8,H+1,N-H)→Str7
-End
-End
-sub(Str8,1,1)→Str5
-If N>1
-Str5+"."+sub(Str8,2,N-1)→Str5
-If X<0
-"⁻"+Str5→Str5
-Str5+"x10^"+toString(G)→Str5
-End
-inString(Str5,"x")→P
-sub(Str5,1,P-1)+"ᴇ"+toString(G)→Str6
 3*int(G/3)→E
 G-E+1→K
-""→Str4
-If X<0
-"⁻"→Str4
+Str0→Str4
 If N≤K
 Then
 Str4+Str8→Str4
@@ -198,11 +227,11 @@ If E≥3 and E≤33
 sub("THOUSAND   MILLION    BILLION    TRILLION   QUADRILLIONQUINTILLIONSEXTILLION SEPTILLION OCTILLION  NONILLION  DECILLION  ",11*(E/3-1)+1,11)→Str2
 ClrHome
 Disp "ANSWER:",Str5,"E: "+Str6,"ENGINEERING:",Str4,"PREFIX: "+Str3,"NAME: "+Str2,"MAGNITUDE: "+toString(G),"SIG FIGS: "+toString(N)
-Pause
+Pause 
 ClrHome
 Output(1,1,"STANDARD FORM:")
 Output(2,1,Str7)
-Pause
+Pause 
 Return
 Lbl Q
 ClrHome
